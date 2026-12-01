@@ -276,6 +276,14 @@ function awayFromI5() {
   if (S.offRoute) return S.offDist != null && isFinite(S.offDist) ? S.offDist : 0;
   return S.roadDist != null && S.roadDist > 0.3 ? S.roadDist : null;
 }
+/** "" on I-5; off it (GPS on), the words that go in front of an answer counted along the road: "You're about 12 miles
+    from I-5. Counting from the closest point on it:" (services, how far, a place's distance: all measured from S.m). */
+export function offLead() {
+  const d = awayFromI5();
+  if (d == null) return "";
+  return d >= 1.5 ? t("nar.off_lead_n", { n: Math.round(d) }) : t("nar.off_lead_close");
+}
+const led = text => { const l = offLead(); return l ? l + " " + text : text; };
 /** The honest answer off I-5: how far the road is, where its closest point is, and the nearest landmark there. */
 function sayOffI5(d) {
   const r = regionAt(S.m), near = PLACES.filter(p => p && isFinite(p.m)).sort((a, b) => Math.abs(a.m - S.m) - Math.abs(b.m - S.m))[0];
@@ -325,7 +333,8 @@ export function howFar(dest = S.dest) {
   const mph = S.cruise && S.cruise > 25 ? S.cruise : S.speed && S.speed > 25 ? S.speed : 62;
   const n = upcoming(S.m, dest.m >= S.m ? "N" : "S", settings.cats, d).length;
   // the time in words (3.0.7 road test: "around 9 h 30 min" was read as letters or clipped)
-  voice.say(d < 1 ? t("nar.howfar_there", { name }) : t("nar.howfar_away", { name: Name, miles: Math.round(d), time: fmtDurationSpoken(d / mph), n }), { now: true, id: "howfar" });
+  // off I-5 the miles are counted from the closest point on it, and "we're at X" would be wrong
+  voice.say(d < 1 ? (offLead() ? t("nar.off_howfar_there", { name }) : t("nar.howfar_there", { name })) : led(t("nar.howfar_away", { name: Name, miles: Math.round(d), time: fmtDurationSpoken(d / mph), n })), { now: true, id: "howfar" });
 }
 
 /** How far a stop is, for the voice: "just ahead", "in about a mile", "in about 12 miles" (3.0.7 road test: "Next gas: Exit
@@ -338,32 +347,34 @@ export function tellServices(kind = "fuel") {
   if (kind === "rest") {
     const list = restAhead(S.m, S.dir, 1), r = list[0];
     const nm = x => restName(x.name); // no " - Southbound" / "(Southbound)" / " - NB": "on this side" says it (3.0.8)
-    if (!r) return voice.say(t("nar.rest_none"), { now: true });
+    if (!r) return voice.say(led(t("nar.rest_none")), { now: true });
     // a Caltrans closure (tools/rest-status.json): say it, then the next open one on this side
     if (r.status === "closed") {
       const nx = list.find(x => x.status !== "closed");
-      return voice.say(t("nar.rest_closed", { name: nm(r), dist: inMiles(r.d) }) + (nx ? " " + t("nar.rest_next", { name: nm(nx), dist: inMiles(nx.d) }) : ""), { now: true });
+      return voice.say(led(t("nar.rest_closed", { name: nm(r), dist: inMiles(r.d) }) + (nx ? " " + t("nar.rest_next", { name: nm(nx), dist: inMiles(nx.d) }) : "")), { now: true });
     }
     const note = r.status === "partial" ? " " + t("nar.rest_partly_closed") : r.status === "truck_only" ? " " + t("nar.rest_trucks_only") : "";
-    return voice.say(t("nar.rest_next", { name: nm(r), dist: inMiles(r.d) }) + note, { now: true });
+    return voice.say(led(t("nar.rest_next", { name: nm(r), dist: inMiles(r.d) }) + note), { now: true });
   }
   const s = servicesAhead(S.m, S.dir, kind, 2);
   if (!s.length) {
     // near an end of the covered road the data stops at the line, so don't promise "the next 120 miles"
     const left = S.dir === "N" ? MAX_M - S.m : S.m;
-    return voice.say(left < 120 ? t("nar.services_none_to_end", { word, end: (S.dir === "N" ? ENDS.N : ENDS.S).long })
-      : t("nar.services_none_120", { word }), { now: true });
+    return voice.say(led(left < 120 ? t("nar.services_none_to_end", { word, end: (S.dir === "N" ? ENDS.N : ENDS.S).long })
+      : t("nar.services_none_120", { word })), { now: true });
   }
   const a = s[0];
   const names = (a[kind] || []).slice(0, 3).join(", ");
-  voice.say(t("nar.services_next", { word, exit: exitName(a.st, a.ref), dist: inMiles(a.d) }) + (names ? `: ${names}` : "") + "." + (s[1] ? " " + t("nar.services_after_that", { exit: exitName(s[1].st, s[1].ref), dist: inMiles(s[1].d) }) : ""), { now: true });
+  voice.say(led(t("nar.services_next", { word, exit: exitName(a.st, a.ref), dist: inMiles(a.d) }) + (names ? `: ${names}` : "") + "." + (s[1] ? " " + t("nar.services_after_that", { exit: exitName(s[1].st, s[1].ref), dist: inMiles(s[1].d) }) : "")), { now: true });
 }
 
 export function nextOne() {
+  const away = awayFromI5();
+  if (away != null) return sayOffI5(away);   // off I-5 nothing is "just ahead on your left"
   const list = upcoming().filter(x => !heard.has(hk(x.p.id)) || x.d > 0.5);
   const x = list.find(x => voice.currentId() !== x.p.id) || list[0];
   if (x) { heard.add(hk(x.p.id)); voice.say(announceText(x.p, Math.max(0, x.d)), { now: true, id: x.p.id }); }
 }
 
 export function markHeard(id) { heard.add(hk(id)); }
-export const narrator = { upcoming, announceText, storyOf, moreOf, whereWords, stampNear, stampSelf, tellMore, hear, look, whereAreWe, howFar, tellServices, nextOne, resetTrip, markHeard, answer, setAsker, placeById, CATS, STATES };
+export const narrator = { upcoming, announceText, storyOf, moreOf, whereWords, stampNear, stampSelf, tellMore, hear, look, whereAreWe, offLead, howFar, tellServices, nextOne, resetTrip, markHeard, answer, setAsker, placeById, CATS, STATES };

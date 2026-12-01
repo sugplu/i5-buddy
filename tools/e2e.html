@@ -569,6 +569,17 @@ async function run() {
       try { api.narrator.look("left"); api.narrator.whereAreWe(); } finally { api.voice.say = realSay; }
       ok(heard.length === 2 && heard.every(x => /^You're not on I-5 right now\. It's about \d+ miles away/.test(x) && !/on your left|We're on I-5/.test(x)), `off I-5, "what's around" and "where are we" say so: ${heard[0]}`);
     }
+    // the same family (bug hunt 2026-11-30): gas, the next landmark and "how far" off I-5 never sound like the car is on the road
+    {
+      const heard = [], realSay = api.voice.say;
+      api.voice.say = (x) => { heard.push(String(x)); };
+      try { api.narrator.tellServices("fuel"); api.narrator.nextOne(); api.narrator.howFar({ name: "Sacramento", m: api.S.m + 300 }); } finally { api.voice.say = realSay; }
+      const lead = /^You're about \d+ miles from I-5\. Counting from the closest point on it: /;
+      ok(heard.length === 3 && lead.test(heard[0]) && /gas/i.test(heard[0]), `off I-5, "next gas" is counted from the closest point: ${heard[0] && heard[0].slice(0, 110)}`);
+      ok(/^You're not on I-5 right now/.test(heard[1] || "") && !/ahead|on your (left|right)/.test(heard[1] || ""), `off I-5, "what's next" says you are not on I-5: ${heard[1] && heard[1].slice(0, 80)}`);
+      ok(lead.test(heard[2] || "") && /Sacramento is about 300 miles away/.test(heard[2] || ""), `off I-5, "how far" is counted from the closest point: ${heard[2] && heard[2].slice(0, 120)}`);
+      ok(lead.test(api.narrator.offLead() + " "), "the off-I-5 lead is there for the typed and spoken answers (distance, ETA, elevation)");
+    }
     api.trip.openDest(); await sleep(80);
     const sheet = doc.getElementById("tripDestSheet"), txt = sheet ? sheet.innerText : "";
     ok(!!sheet && !/You're here/.test(txt), "Where to? never says You're here off I-5");

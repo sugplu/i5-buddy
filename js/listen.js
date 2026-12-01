@@ -1160,6 +1160,9 @@ const ICON = {
 const D = () => (A && A.data) || {};
 const S = () => (A && A.S) || {};
 const N = () => (A && A.narrator) || null;
+/** Off I-5 with GPS on: the narrator's lead ("You're about 12 miles from I-5. Counting from the closest point on it:")
+    plus a space, else "". Answers measured along the road from S.m get it in front. */
+const offLead = () => { try { const n = N(), l = n && n.offLead ? n.offLead() : ""; return l ? l + " " : ""; } catch { return ""; } };
 let destNamesMemo = null, placeNamesMemo = null;
 /** A place's or destination's English name (the Spanish data keeps it in `en`): commands are matched in English. */
 const enName = x => (x && x.en && x.en.name) || (x && x.name) || "";
@@ -2142,6 +2145,8 @@ function runInner(c, meta) {
     }
     case "land": {
       if (st.m == null) { reply("Start GPS or a demo drive first, then I can tell you what's out there.", head); break; }
+      // off I-5 "Out here: ..." would describe the closest stretch of the road, not where the car is
+      if (offLead()) { if (!nar("whereAreWe")) unavailable(); break; }
       if (c.arg === "farm") {
         // a farm landmark right here says it best ("Walnut orchards"); else the landscape of this stretch
         const f = places().filter(p => p && p.cat === "farm" && isFinite(p.m)).map(p => ({ p, d: ahead(p.m) }))
@@ -2155,7 +2160,7 @@ function runInner(c, meta) {
     }
     case "distance": {
       const p = resolvePlace(c.arg, c.cands);
-      reply(p ? distanceText(p) : `I don't know where ${c.arg} is.`, head);
+      reply(p ? offLead() + distanceText(p) : `I don't know where ${c.arg} is.`, head);
       break;
     }
     case "services": if (!nar("tellServices", c.arg || "fuel")) unavailable(); break;
@@ -2377,7 +2382,7 @@ function etaText(dest) {
   const a = ahead(dest.m);
   if (a < 1) return ""; // there already, or behind: the narrator says so
   const hrs = a / pace(), t = dur(hrs);
-  return `${cap(shortDest(dest.name))} is about ${Math.round(a)} miles away${t ? `, around ${t} of driving` : ""}.${clockLine(hrs)}`;
+  return `${offLead()}${cap(shortDest(dest.name))} is about ${Math.round(a)} miles away${t ? `, around ${t} of driving` : ""}.${clockLine(hrs)}`;
 }
 
 /* ---------- the ends of the road the app covers (data.STATES, data.MAX_M, data.ENDS; any of them may be missing) ---------- */
@@ -2501,7 +2506,7 @@ function distanceText(p) {
   const st = S();
   if (st.m == null) return `${p.name} is near ${exitName(p.st, p.ex)}. Start GPS or a demo drive and I'll count down to it.`;
   const d = ahead(p.m), a = Math.abs(d), side = sideOf(p);
-  if (a < 0.5) return `${p.name} is right here${side ? `, on your ${side}` : ""}.`;
+  if (a < 0.5) return offLead() ? `${p.name} is right there.` : `${p.name} is right here${side ? `, on your ${side}` : ""}.`;
   const mi = a < 1.5 ? "about a mile" : `about ${Math.round(a)} miles`;
   if (d < 0) return `${p.name} is ${mi} behind us.`;
   const mph = st.speed && st.speed > 25 ? st.speed : 62;
@@ -2514,7 +2519,8 @@ function elevationText() {
   let ft = null;
   try { ft = D().elevAt ? D().elevAt(st.m) : null; } catch {}
   if (ft == null) return "I don't have elevation for this stretch.";
-  let s = `We're at about ${fmtNum(ft)} feet above sea level.`;
+  // off I-5 the height is the road's, at its closest point, not the car's
+  let s = offLead() ? `${offLead()}I-5 is at about ${fmtNum(ft)} feet above sea level there.` : `We're at about ${fmtNum(ft)} feet above sea level.`;
   try {
     const sum = D().summitAhead ? D().summitAhead(st.m, st.dir, 40) : null;
     if (sum) s += ` The road climbs to about ${fmtNum(sum.ft)} feet in the next ${Math.max(1, Math.round(Math.abs(sum.m - st.m)))} miles.`;
