@@ -269,8 +269,25 @@ export function answer(kind, text) {
   return said.join(" ") || t("nar.no_answer_yet");
 }
 
+/** Not on I-5 right now (GPS on): miles to the road, else null. A reported bug (2026-11-30): "what's around me" asked
+    off I-5 answered "right there on your left" about the closest point on I-5, as if the car stood on the road. */
+function awayFromI5() {
+  if (S.mode !== "gps") return null;
+  if (S.offRoute) return S.offDist != null && isFinite(S.offDist) ? S.offDist : 0;
+  return S.roadDist != null && S.roadDist > 0.3 ? S.roadDist : null;
+}
+/** The honest answer off I-5: how far the road is, where its closest point is, and the nearest landmark there. */
+function sayOffI5(d) {
+  const r = regionAt(S.m), near = PLACES.filter(p => p && isFinite(p.m)).sort((a, b) => Math.abs(a.m - S.m) - Math.abs(b.m - S.m))[0];
+  const parts = [d >= 1.5 ? t("nar.off_n_miles", { n: Math.round(d), name: r.name }) : t("nar.off_close", { name: r.name })];
+  if (near && Math.abs(near.m - S.m) < 15) parts.push(t("nar.off_nearest", { name: near.name }));
+  voice.say(parts.join(" "), { now: true, id: "where" });
+}
+
 export function look(side) {
   if (S.m == null) return voice.say(t("nar.look_start_first"), { now: true });
+  const away = awayFromI5();
+  if (away != null) return sayOffI5(away);
   const cands = PLACES.filter(p => sideWord(p, S.dir) === side)
     .map(p => ({ p, d: aheadOf(S.m, S.dir, p.m) }))
     .filter(x => x.d > -3 && x.d < 8)
@@ -288,6 +305,8 @@ export function look(side) {
 
 export function whereAreWe() {
   if (S.m == null) return voice.say(t("nar.where_unknown"), { now: true });
+  const away = awayFromI5();
+  if (away != null) return sayOffI5(away);
   const st = stateAt(S.m), lm = localMile(S.m), z = zoneAt(S.m), r = regionAt(S.m), ft = elevAt(S.m);
   const parts = [t("nar.where_on_i5", { state: st.name, mile: Math.round(lm.mi), heading: S.dir === "N" ? t("nar.north") : t("nar.south") })];
   if (z) parts.push(t("nar.where_stretch", { label: z.label })); else parts.push(t("nar.where_region", { name: r.name }));

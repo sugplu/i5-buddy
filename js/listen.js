@@ -2339,7 +2339,9 @@ function liveLine(fns, head, what) {
 
 /** "What's that": the nearest landmark, things you can see first, told from the side it's on. */
 function aroundHere(head, nar, unavailable) {
-  if (S().m == null) { if (!nar("look", "right")) unavailable(); return; }
+  // not on I-5: the narrator says so (it used to describe the closest point on I-5 as "right there")
+  const st0 = S();
+  if (st0.m == null || (st0.mode === "gps" && (st0.offRoute || st0.roadDist > 0.3))) { if (!nar("look", "right")) unavailable(); return; }
   const cand = places().filter(p => p && isFinite(p.m)).map(p => ({ p, d: ahead(p.m) })).filter(x => x.d > -2 && x.d < 5)
     .sort((a, b) => (Math.abs(a.d) - (a.p.vis ? 1.5 : 0)) - (Math.abs(b.d) - (b.p.vis ? 1.5 : 0)))[0];
   if (!cand) { if (!nar("whereAreWe")) unavailable(); return; }

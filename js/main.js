@@ -344,6 +344,7 @@ function onFix(pos) {
   bus.emit("fix", { lat: c.latitude, lon: c.longitude, accuracy: c.accuracy ?? null, m: hit.m, dist: hit.dist, offRoute: far,
     speed: c.speed != null && c.speed >= 0 ? c.speed * 2.23694 : null, heading: c.heading != null && !isNaN(c.heading) ? c.heading : null, t: pos.timestamp }); // speed (mph) and heading (deg) are for js/nav.js
   if (mis) bus.emit("mission:near", { place: mis.place, n: mis.place.n, dist: mis.dist, offRoute: far });
+  S.roadDist = hit.m != null && isFinite(hit.dist) ? hit.dist : null;         // miles from the I-5 line on every fix (voice answers)
   S.offDist = far && hit.m != null && isFinite(hit.dist) ? hit.dist : null;   // miles from I-5 while off it (status line, Where to?)
   if (far) {
     offCount++;
@@ -1141,7 +1142,7 @@ $("resetYes").onclick = () => {
 $("dataVersion").textContent = t("main.data_version_version", { version: data.D.version });
 // Settings > About: the app's own version (3.0.1), and in the iPhone app a Rate row that opens the App Store's review
 // page when tapped (Apple's way for a button; the automatic ask is review.js, through Apple's own prompt).
-export const APP_VERSION = "3.1.5";
+export const APP_VERSION = "3.1.6";
 $("appVersion").textContent = t("main.i_5_buddy_app_version_x1", { APP_VERSION, x1: native.NATIVE ? t("main.for_iphone") : "" });
 if (native.NATIVE) {
   const a = el("a", "secondary rate-open", t("main.rate_i_5_buddy"));

@@ -562,6 +562,13 @@ async function run() {
     ok(hit.m != null && Math.abs(api.S.m - hit.m) < 1 && Math.abs(api.S.m - 205) > 50, `the old Grapevine spot is dropped for the closest point on I-5 (mile ${api.S.m && api.S.m.toFixed(1)}, closest ${hit.m && hit.m.toFixed(1)})`);
     const st = doc.getElementById("statusText").textContent;
     ok(/^Not on I-5 · \d+ mi away$/.test(st), `the status line says how far I-5 is: ${st}`);
+    // 2026-11-30, a real report: "what's around me" off I-5 described the closest point on I-5 as "right there on your left"
+    {
+      const heard = [], realSay = api.voice.say;
+      api.voice.say = (x) => { heard.push(String(x)); };
+      try { api.narrator.look("left"); api.narrator.whereAreWe(); } finally { api.voice.say = realSay; }
+      ok(heard.length === 2 && heard.every(x => /^You're not on I-5 right now\. It's about \d+ miles away/.test(x) && !/on your left|We're on I-5/.test(x)), `off I-5, "what's around" and "where are we" say so: ${heard[0]}`);
+    }
     api.trip.openDest(); await sleep(80);
     const sheet = doc.getElementById("tripDestSheet"), txt = sheet ? sheet.innerText : "";
     ok(!!sheet && !/You're here/.test(txt), "Where to? never says You're here off I-5");
