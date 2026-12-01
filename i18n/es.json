@@ -601,6 +601,8 @@
  "map.you": "Usted",
  "map.mi_mi": "{mi} mi",
  "map.no_position_yet_start_gps_or_a_demo": "Todavía no hay ubicación. Inicie el GPS o un viaje de prueba en la pestaña Manejar.",
+ "map.near_n_mi_from_i5": "Está a unas {n} millas de la I-5.",
+ "map.near_just_off_i5": "Está justo al lado de la I-5.",
  "map.the_map_will_follow_you_once_gps_or_a": "El mapa lo seguirá cuando el GPS o un viaje de prueba esté en marcha.",
  "map.the_3d_map_needs_a_connection_and_3d": "El mapa 3D necesita conexión y gráficos 3D. Aquí está el mapa normal.",
  "map.the_3d_map_needs_a_newer_browser_on": "El mapa 3D necesita un navegador más reciente (en iPhone, iOS 15.4 o posterior). Aquí está el mapa normal.",

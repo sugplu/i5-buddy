@@ -65,6 +65,7 @@ const BOTTOM = 58;
 const prefs = { places: true, cams: false, rest: true, follow: false };
 let sel = null, you = null, destM = null;
 let youShown = null, youAnim = null, lastPosAt = 0, posGap = 500; // where the marker is drawn while it glides to `you`
+let peek = null, youReal = false, nearSeq = 0; // Near me's own reading {lat, lon}; the marker shows a real spot off I-5
 let youDrawn = null;               // what the marker's DOM shows now, so sub-pixel moves cost nothing
 let rideFace = null;               // which way the ride (ride.js) faces on the map: "right" or "left"
 const three = { on: false, busy: false, host: null, btn: null, mod: null, note: null, noteTimer: 0 }; // the 3D terrain view (map3d.js)
@@ -146,6 +147,7 @@ export function init(a) {
     const on = (evt, fn) => { try { if (api.bus && api.bus.on) api.bus.on(evt, safe(fn)); } catch (e) { warn(e); } };
     on("tab", t => (t === "map" ? show() : hide()));
     on("pos", onPos);
+    on("fix", e => { if (built && e && e.offRoute && !e.fuzzy && !e.sim) onPos(e); });   // off I-5 the marker follows the real spot
     on("mode", () => { if (built) { drawYou(); refreshCardBits(); } });
     on("place:stamp", onStamps);
     on("passport:reset", onStamps);
@@ -970,17 +972,25 @@ function updateZoomButtons() {
 function updateYou(draw = true) {
   const st = S();
   const m = st.m;
-  const c = m != null ? coordAt(m) : null;
+  // Where you really are, when that is not on I-5 (2026-11-30, a real report: Near me flew to the closest or saved
+  // spot on I-5): the GPS reading while GPS is on and off the road, or the one reading Near me asked for.
+  let real = null;
+  if (st.mode === "gps") { if (st.offRoute && num(st.lat) && num(st.lon)) real = [st.lat, st.lon]; peek = null; }
+  else if (st.mode === "demo") peek = null;
+  else if (peek) real = [peek.lat, peek.lon];
+  const c = real || (m != null ? coordAt(m) : null);
+  youReal = !!real;
   if (!c) { you = null; }
   else {
     let ang = 0;
-    const a = coordAt(Math.max(0, m - 0.8)), b = coordAt(Math.min(MAXM, m + 0.8));
+    const a = m != null ? coordAt(Math.max(0, m - 0.8)) : null, b = m != null ? coordAt(Math.min(MAXM, m + 0.8)) : null;
     if (a && b) {
       const dx = X(b[1]) - X(a[1]), dy = Y(b[0]) - Y(a[0]);
       if (dx || dy) ang = Math.atan2(dx, -dy) * 180 / Math.PI;
     }
     if (st.dir === "S") ang += 180;
-    you = { x: X(c[1]), y: Y(c[0]), ang, m };
+    if (real && num(st.heading) && st.mode === "gps") ang = st.heading;
+    you = { x: X(c[1]), y: Y(c[0]), ang, m: m != null ? m : 0 };
   }
   const dm = st.dest && num(st.dest.m) ? st.dest.m : null;
   if (dm !== destM) { destM = dm; drawDest(); }
@@ -1016,7 +1026,7 @@ function drawYou() {
   if (!L.you) return;
   if (!you) { if (youDrawn !== false) { L.you.setAttribute("display", "none"); youDrawn = false; } return; }
   const st = S(), at = youShown || you, k = kNow();
-  const ang = Math.round(you.ang * 10) / 10, live = st.mode === "gps" || st.mode === "demo", lost = !!st.offRoute;
+  const ang = Math.round(you.ang * 10) / 10, live = st.mode === "gps" || st.mode === "demo", lost = !!st.offRoute || youReal;
   const rb = rideBits(), rk = rb ? rb.key : "", tilt = rb ? rb.tilt : 0, rs = rb ? rb.state : "";
   const d = youDrawn;
   if (d && d.k === k && d.live === live && d.lost === lost && Math.abs(d.ang - ang) < 0.5 && d.rk === rk && d.tilt === tilt && d.rs === rs &&
@@ -1398,10 +1408,41 @@ function wholeRoad() {
   flyTo(V.ox, V.oy, 1, 900);
 }
 function nearMe() {
+  const st = S();
+  // GPS or a demo drive is running: the marker already is where you are (off I-5 too, see updateYou)
+  if (st.mode === "gps" || st.mode === "demo") return flyToYou();
+  // otherwise ask the phone once where it is, rather than fly to a spot saved on an earlier trip
+  let G = null;
+  try { G = window.__I5_FAKE_GEO__ || (api.native && api.native.geolocation && api.native.geolocation()) || navigator.geolocation; } catch {}
+  flyToYou();                                  // the spot we know, at once; the real one replaces it when it comes
+  if (!G || !G.getCurrentPosition) return;
+  const seq = ++nearSeq;                       // a second tap asks again; only the newest answer counts
+  let done = false;
+  const fin = p => {
+    if (done) return;
+    done = true;
+    if (seq !== nearSeq) return;
+    const c = p && p.coords;
+    if (!c || !num(c.latitude) || !num(c.longitude) || c.accuracy > 1500) return;
+    const now = S();
+    if (now.mode === "gps" || now.mode === "demo") return;
+    peek = { lat: c.latitude, lon: c.longitude };
+    let hit = null;
+    try { hit = api.geo && api.geo.locate ? api.geo.locate(c.latitude, c.longitude) : null; } catch {}
+    const d = hit && num(hit.dist) ? hit.dist : null;
+    flyToYou(d != null && d >= 1.5 ? t("map.near_n_mi_from_i5", { n: Math.round(d) }) : d != null && d > 0.3 ? t("map.near_just_off_i5") : "");
+  };
+  setTimeout(() => fin(null), 9000);
+  try { G.getCurrentPosition(p => fin(p), () => fin(null), { enableHighAccuracy: true, maximumAge: 15000, timeout: 8000 }); } catch { fin(null); }
+}
+function flyToYou(note) {
   updateYou();
   if (!you) { toast(t("map.no_position_yet_start_gps_or_a_demo")); return; }
-  flyTo(you.x, you.y, Math.max(V.z, 12));
+  youShown = null;
+  flyTo(you.x, you.y, Math.max(V.z, youReal ? 9 : 12));
+  drawYou();
   pingYou();
+  if (note) toast(note);
 }
 function setFollow(on, quiet) {
   prefs.follow = !!on;

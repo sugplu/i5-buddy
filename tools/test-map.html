@@ -161,6 +161,11 @@ async function run(f) {
     const near = P.reduce((b, p) => (Math.abs(p.m - 309) < Math.abs(b.m - 309) ? p : b), P[0]);
     map.select("place", near);
     check("near me zooms in on you", map.view.z >= 12, "z=" + map.view.z);
+    // 2026-11-30, a real report: Near me flew to the spot saved on I-5, not to where the phone is
+    w.__I5_FAKE_GEO__ = { getCurrentPosition: ok => ok({ coords: { latitude: 33.6681, longitude: -117.3273, accuracy: 10 } }) }; // Lake Elsinore, off I-5
+    map.nearMe();
+    check("near me goes to where the phone really is, off I-5", doc.querySelector(".mp-you").classList.contains("lost"), doc.querySelector(".mp-you").getAttribute("class"));
+    delete w.__I5_FAKE_GEO__;
   } else if (scene === "place") {
     const p = P.find(x => new RegExp(q.get("name") || "sacramento", "i").test(x.name)) || P[Math.floor(P.length / 2)];
     map.showPlace(p);
