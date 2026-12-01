@@ -1276,6 +1276,7 @@
  "roadahead.mile_m": "mile {m}",
  "roadahead.in_d_x1": "in {d}{x1}",
  "roadahead.climb": "CLIMB",
+ "roadahead.descent_cap": "DESCENT",
  "roadahead.top": "TOP",
  "roadahead.flat": "Flat",
  "roadahead.down_down": "{down} down",
