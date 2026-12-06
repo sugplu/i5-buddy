@@ -349,6 +349,133 @@ function measureLabels() {
 }
 
 /* ---------- building the view ---------- */
+// Verified facilities by carriageway (dogpolicies.com/answers/i-5-rest-areas-with-pet-areas-california/).
+function hasPetArea(r) {
+  return /aliso creek|buttonwillow|coalinga.*avenal|westley|dunnigan|maxwell|willows/i.test(r.en?.name || r.name);
+}
+const outings = [
+  { name: "San Elijo Lagoon · Cardiff", lat: 33.014, lon: -117.2745, detail: "lagoon", groups: ["walks"],
+    url: "https://naturecollective.org/location/nature-center-loop-trail/" },
+  { name: "Sundial Bridge · Redding", lat: 40.5908, lon: -122.3778, detail: "bridge", groups: ["photos"],
+    url: "https://www.turtlebay.org/sundial-bridge" },
+  { name: "North Wetland Walk · Willows", lat: 39.43, lon: -122.1861, detail: "wetland", groups: ["photos", "walks"],
+    url: "https://www.fws.gov/refuge/sacramento/visit-us/trails" },
+];
+let pins = [], picker, pinButton, placing = false;
+function loadPins() {
+  const rows = api.store?.get("pins", []);
+  return Array.isArray(rows) ? rows.filter(p => p && typeof p.id === "string" && typeof p.name === "string" &&
+    num(p.lat) && Math.abs(p.lat) <= 90 && num(p.lon) && Math.abs(p.lon) <= 180) : [];
+}
+function updatePins(id, replacement) {
+  const rows = loadPins().filter(p => p.id !== id);
+  if (replacement) rows.push(replacement);
+  api.store.set("pins", rows);
+  pins = loadPins();
+  if (JSON.stringify(rows) !== JSON.stringify(pins)) { toast(t("map.error")); return; }
+  populatePicker();
+  drawPins();
+  if (replacement) selectPoint("pin", replacement);
+  else select(null);
+}
+function drawPins() {
+  L.pins.replaceChildren();
+  for (const pin of pins) {
+    const marker = sv("g", { transform: `translate(${X(pin.lon)} ${Y(pin.lat)})` });
+    marker.append(sv("path", { d: "M0 0C-1 -3 -8 -8 -8 -14a8 8 0 1 1 16 0C8 -8 1 -3 0 0Z",
+      fill: "#bb2842", stroke: "white", "stroke-width": 1.7, transform: `scale(${1 / kNow()})` }));
+    L.pins.append(marker);
+  }
+}
+function selectPoint(type, item) {
+  select({type, item, x: X(item.lon), y: Y(item.lat)});
+}
+function setPlacing(on) {
+  placing = on;
+  pinButton.textContent = t(on ? "map.cancel" : "map.add");
+  pinButton.setAttribute("aria-pressed", String(on));
+  if (on) { close3d(); toast(t("map.tap")); mapEl.focus(); }
+}
+function dropAt(x, y) {
+  lastTap = null;
+  clearTimeout(deselTimer);
+  setPlacing(false);
+  selectPoint("draft", { lat: LAT_N - y / U, lon: LON_W + x / (KX * U) });
+  scheduleReveal();
+}
+function populatePicker() {
+  picker.replaceChildren(new Option(t("map.picker"), ""));
+  const group = (label, entries) => {
+    if (!entries.length) return;
+    const g = el("optgroup");
+    g.label = t("map." + label);
+    for (const [name, value] of entries) g.append(new Option(name, value));
+    picker.append(g);
+  };
+  group("pets", RESTS.flatMap(({item:r}, i) => hasPetArea(r) && api.data.restStatus?.(r) !== "closed"
+    ? [[cleanRest(r.name) + " · " + t(r.side === 1 ? "map.northbound_side" : "map.southbound_side"), "rest:" + i]] : []));
+  for (const category of ["photos", "walks"]) {
+    group(category, outings.flatMap((s, i) => s.groups.includes(category) ? [[s.name, "outing:" + i]] : []));
+  }
+  group("pins", pins.map((p,i) => [p.name, "pin:" + i]));
+}
+function stopControls() {
+  const row = el("div", "mp-stop-tools");
+  picker = el("select", "mp-btn");
+  picker.setAttribute("aria-label", t("map.picker"));
+  pins = loadPins();
+  populatePicker();
+  drawPins();
+  picker.onchange = () => {
+    if (!picker.value) return;
+    const [type, index] = picker.value.split(":");
+    picker.selectedIndex = 0;
+    setPlacing(false);
+    close3d();
+    if (prefs.follow) setFollow(false, true);
+    if (type === "rest") {
+      setLayer("rest", true);
+      selectIdx("rest", Number(index), {fly: Math.max(V.z, 18)});
+    } else {
+      selectPoint(type, (type === "pin" ? pins : outings)[Number(index)]);
+      flyTo(sel.x, sel.y, Math.max(V.z, 18));
+    }
+    scheduleReveal();
+  };
+  pinButton = button("mp-btn", {text: t("map.add"), onClick: () => setPlacing(!placing)});
+  row.append(picker, pinButton);
+  return row;
+}
+function pointCard(s) {
+  const card = el("article", "mp-card");
+  const p = s.item;
+  cardTop(card, null, p.lat.toFixed(5) + ", " + p.lon.toFixed(5), p.name || t("map.pin"));
+  if (s.type === "outing") {
+    card.append(el("p", "mp-text", t("map." + p.detail)));
+    const link = el("a", "mp-btn", t("map.details"));
+    link.href = p.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+    card.append(link);
+    return card;
+  }
+  const form = el("form", "mp-acts");
+  const input = el("input", "mp-btn");
+  input.maxLength = 80;
+  input.placeholder = t("map.name");
+  input.setAttribute("aria-label", input.placeholder);
+  input.value = p.name || "";
+  const save = button("mp-btn mp-go", {text: t("map.save")});
+  save.type = "submit";
+  form.onsubmit = e => {
+    e.preventDefault();
+    const id = p.id || crypto.randomUUID();
+    updatePins(id, {id, name: input.value.trim() || t("map.pin"), lat: p.lat, lon: p.lon});
+  };
+  form.append(input, save);
+  if (s.type === "pin") form.append(button("mp-btn", {text:t("map.remove"), onClick: () => updatePins(p.id, null)}));
+  card.append(form);
+  return card;
+}
+
 function build() {
   if (built) return true;
   viewEl = document.getElementById("view-map");
@@ -393,7 +520,7 @@ function build() {
   liveEl = el("p", "mp-sr");
   liveEl.setAttribute("aria-live", "polite");
 
-  viewEl.append(head, chipsEl, mapEl, cardEl, buildLegend(), liveEl);
+  viewEl.append(head, chipsEl, stopControls(), mapEl, cardEl, buildLegend(), liveEl);
   wireMap();
   built = true;
   updateSummary();
@@ -498,7 +625,8 @@ function buildSvg() {
   L.ride = L.you.querySelector(".mp-ride");
   L.rideRot = L.you.querySelector(".mp-ride-rot");
   L.rideArt = L.you.querySelector(".mp-ride-art");
-  world.append(L.rest, L.cams, L.dots, L.sel, L.labels, L.cities, L.dest, L.you);
+  L.pins = sv("g", {class: "mp-pins"});
+  world.append(L.rest, L.cams, L.dots, L.sel, L.labels, L.cities, L.dest, L.pins, L.you);
 
   for (const c of CITIES) {
     const gEl = sv("g", { class: "mp-city r" + c.rank, display: "none" });
@@ -617,6 +745,7 @@ function show() {
 }
 function hide() {
   onScreen = false;
+  if (placing) setPlacing(false);
   close3d();            // the 3D map is removed when you leave the Map tab (memory, battery)
   clearNote();
   motion = null;
@@ -711,6 +840,7 @@ function render() {
   const view = [V.cx - hw, V.cy - hh, V.cx + hw, V.cy + hh];
   if (zoomed) {
     lastK = k;
+    for (const marker of L.pins.children) marker.firstChild.setAttribute("transform", `scale(${inv})`);
     layoutLabels(k);
     for (const c of CITIES) {
       if (!c.side) { if (c.shownSide !== "") { c.el.setAttribute("display", "none"); c.shownSide = ""; } continue; }
@@ -1187,7 +1317,10 @@ function onUp(e) {
     if (gest.twoTap && !gest.moved && now - gest.t0 < 500) {
       // two-finger tap zooms out; with Follow me on it keeps you in the middle instead of the spot between the fingers
       if (prefs.follow && you) zoomBy(0.5); else zoomAround(gest.twoTap[0], gest.twoTap[1], V.z / 2, 280);
-    } else if (!gest.moved && !gest.noTap && now - gest.t0 < 700) onTap(p.x, p.y, gest.touch);
+    } else if (!gest.moved && !gest.noTap) {
+      if (placing || now - gest.t0 >= 550) dropAt(...toWorld(p.x, p.y));
+      else onTap(p.x, p.y, gest.touch);
+    }
     else if (gest.moved) fling(gest.samples);
     gest = null;
   }
@@ -1221,7 +1354,8 @@ function onKey(e) {
     case "+": case "=": zoomBy(2); break;
     case "-": case "_": zoomBy(0.5); break;
     case "0": wholeRoad(); break;
-    case "Escape": if (!sel) return; select(null); break;
+    case "Enter": if (!placing) return; dropAt(V.cx, V.cy); break;
+    case "Escape": if (placing) { setPlacing(false); break; } if (!sel) return; select(null); break;
     default: return;
   }
   e.preventDefault();
@@ -1238,6 +1372,13 @@ function onTap(x, y, touch) {
   }
   lastTap = { t: now, x, y };
   clearTimeout(deselTimer);
+  const [wx, wy] = toWorld(x, y);
+  let nearestPin, distance = touch ? 23 : 12;
+  for (const pin of pins) {
+    const d = Math.hypot((X(pin.lon) - wx) * kNow(), (Y(pin.lat) - wy) * kNow() - 9);
+    if (d < distance) { nearestPin = pin; distance = d; }
+  }
+  if (nearestPin) { selectPoint("pin", nearestPin); scheduleReveal(); return; }
   const hit = hitTest(x, y, touch ? 24 : 13);
   if (hit) { select(hit); scheduleReveal(); return; }
   const road = roadHit(x, y, touch ? 16 : 9);
@@ -1469,6 +1610,7 @@ const NOTE_3D = t("map.the_3d_map_needs_a_connection_and_3d");
 const NOTE_3D_OLD = t("map.the_3d_map_needs_a_newer_browser_on");
 async function open3d() {
   if (three.on || !built || !mapEl) return false;
+  setPlacing(false);
   three.on = true; three.busy = true;
   mapEl.classList.add("mp-3d-on");
   if (three.btn) three.btn.setAttribute("aria-pressed", "true");
@@ -1643,7 +1785,7 @@ function renderCard() {
   cardEl.textContent = "";
   let card;
   try {
-    card = !sel ? hintCard() : sel.type === "place" ? placeCard(sel.item) : sel.type === "cam" ? camCard(sel.item) : sel.type === "rest" ? restCard(sel.item) : roadCard(sel);
+    card = !sel ? hintCard() : sel.type === "place" ? placeCard(sel.item) : sel.type === "cam" ? camCard(sel.item) : sel.type === "rest" ? restCard(sel.item) : sel.type === "road" ? roadCard(sel) : pointCard(sel);
   } catch (e) { warn(e); card = hintCard(); }
   cardEl.append(card);
   refreshCardBits();
@@ -1792,6 +1934,7 @@ function restCard(r) {
   const name = cleanRest(r.name) || (city ? t("map.rest_area_near_city", { city }) : t("map.rest_area"));
   cardTop(card, icon, [t("map.rest_area"), side].join(" · "), name);
   const facts = [];
+  if (hasPetArea(r)) facts.push(t("map.petarea"));
   if (r.toilets) facts.push(t("map.restrooms"));
   if (/closed/i.test(r.name || "")) facts.push(t("map.listed_as_closed"));
   if (city && !name.includes(city)) facts.push(t("map.near_city", { city }));

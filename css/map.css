@@ -214,3 +214,5 @@
 .mp-3d-host{position:absolute;inset:0;z-index:1;background:var(--bg)}
 .mp-3d-note{position:absolute;left:10px;right:64px;top:10px;z-index:4;margin:0;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);
   box-shadow:var(--shadow);font-weight:700;font-size:.88rem;line-height:1.3}
+
+.mp-stop-tools{display:flex;gap:8px}.mp-stop-tools select{flex:1;min-width:0}.mp-stop-tools button{flex:none}.mp-card input.mp-btn{min-width:0;max-width:100%;font-size:16px}
