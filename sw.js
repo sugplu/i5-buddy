@@ -4,11 +4,11 @@
 // this version's cache, like data/ask.js.
 // Live data (weather.gov, Caltrans road data and camera images) is never cached here; the live module keeps its own
 // last-good copy.
-const VERSION = "i5b-v3.1.8"; // Trip stops and personal map pins.
+const VERSION = "i5b-v3.1.9"; // Trip stops and personal map pins.
 const SHELL = [
   "./", "index.html", "privacy.html", "app.css", "manifest.webmanifest", "data/i5.js",
   "js/main.js", "js/store.js", "js/i18n.js", "i18n/en.json", "i18n/es.json", "js/data.js", "js/geo.js", "js/voice.js", "js/narrator.js", "js/native.js",
-  "js/live.js", "js/map.js", "js/play.js", "js/trip.js", "js/listen.js",
+  "js/live.js", "js/map.js", "js/map-stops.js", "js/play.js", "js/trip.js", "js/listen.js",
   "js/games/kit.js", "js/games/lines.js", "js/games/party.js", "js/games/speed.js", "js/games/plates.js", "js/games/higher.js",
   "js/games/where.js", "js/games/wyr.js", "js/games/hunt.js", "js/games/alpha.js", "js/games/cows.js",
   "js/roadahead.js", "js/feedback.js", "js/share.js", "js/ride.js", "js/map3d.js", "js/missions.js", "js/nav.js", "js/review.js",

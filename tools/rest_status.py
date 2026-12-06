@@ -32,7 +32,8 @@ def parse(kml):
         st = status.group(1).strip()
         kind = "open" if re.match(r"open\b", st, re.I) else "truck_only" if re.search(r"truck", st, re.I) else "partial" if re.search(r"partial|limited", st, re.I) else "closed" if re.match(r"closed", st, re.I) else "unknown"
         until = re.search(r"re-?open (\d{1,2})/(\d{1,2})/(\d{4})", st, re.I)
-        rows.append({"name": n, "side": side, "status": kind, "text": st, "lat": float(coord.group(2)), "lon": float(coord.group(1)),
+        pet = re.search(r'<input\b([^>]+)>\s*<div\b[^>]*>\s*Pet Area\s*</div>', p, re.I)
+        rows.append({"pet": bool(pet and re.search(r"\bchecked\s*=", pet[1], re.I)), "name": n, "side": side, "status": kind, "text": st, "lat": float(coord.group(2)), "lon": float(coord.group(1)),
                      "until": f"{until.group(3)}-{int(until.group(1)):02d}-{int(until.group(2)):02d}" if until else ""})
     return rows
 
@@ -48,19 +49,25 @@ def main():
     s = open(os.path.join(ROOT, "data", "i5.js"), encoding="utf-8").read()
     rest = [r for r in json.loads(s[s.index("=") + 1: s.rstrip().rindex(";")])["rest"] if r["kind"] == "rest_area" and "lat" in r]
     today = datetime.date.today().isoformat()
-    over, seen = [], set()
+    over, seen, pets, both = [], set(), set(), set()
     for c in cal:
         near = [r for r in rest if math.hypot((r["lat"] - c["lat"]) * 69, (r["lon"] - c["lon"]) * 57) < 0.5 and (c["side"] == 0 or r["side"] in (c["side"], 0))]
         if not near:
             print("no I-5 Buddy rest area near", c["name"], file=sys.stderr)
         for r in near:
             key = (r["name"], r["side"], r["m"])
+            if c["pet"]:
+                pets.add((r["lat"], r["lon"]))
+            if c["side"] == 0 and "Northbound & Southbound" in c["name"]:
+                both.add(r["m"])
             if c["status"] == "open" or key in seen:
                 continue
             seen.add(key)
             over.append({"m": r["m"], "side": r["side"], "name": r["name"], "status": c["status"], "since": "", "until": c["until"],
                          "src": URL, "checked": today, "note": f"Caltrans QuickMap: {c['name']}: {c['text']}"[:200]})
-    out = {"_note": "Rest-area status overrides read by tools/build.py (REST[].status, .src, .until). Written by tools/rest_status.py "
+    if not pets or not cal:
+        raise SystemExit("Missing I-5 pet amenities or facilities in the Caltrans feed; retaining the previous file.")
+    out = {"pet_area_points": sorted(pets), "both_directions_miles": sorted(both), "_note": "Rest-area status overrides read by tools/build.py (REST[].status, .src, .until). Written by tools/rest_status.py "
                     "from Caltrans QuickMap's rest area file; only rest areas that are not open are listed. build.py ignores an "
                     "entry older than REST_STATUS_DAYS or past its reopening date: run tools/rest_status.py right before a release.",
            "checked": today, "source": URL, "i5_rest_areas_in_feed": len(cal),

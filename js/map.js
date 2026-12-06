@@ -10,6 +10,7 @@
 // - While you drive, nothing animates on its own: at road speeds a GPS fix moves the marker a fraction of a pixel,
 //   so each fix costs at most one small redraw (none when the move is too small to see). Only a fast demo glides.
 
+import { outings } from "./map-stops.js";
 import { t } from "./i18n.js";
 import * as i18n from "./i18n.js";
 const NS = "http://www.w3.org/2000/svg";
@@ -62,7 +63,7 @@ let LAT_N = 50, LON_W = -125, KX = 0.76, WW = 1000, WH = 1800;
 // ox/oy = the center of the whole-road view (the road fits above the location buttons, which keep BOTTOM px).
 const V = { z: 1, cx: 500, cy: 900, W: 0, H: 0, s0: 1, ox: 500, oy: 900, ready: false };
 const BOTTOM = 58;
-const prefs = { places: true, cams: false, rest: true, follow: false };
+const prefs = { places: true, cams: false, rest: true, outings: true, follow: false };
 let sel = null, you = null, destM = null;
 let youShown = null, youAnim = null, lastPosAt = 0, posGap = 500; // where the marker is drawn while it glides to `you`
 let peek = null, youReal = false, nearSeq = 0; // Near me's own reading {lat, lon}; the marker shows a real spot off I-5
@@ -203,7 +204,7 @@ function publicApi() {
     /** Measure and draw again right now (after the container changed size, for example). */
     redraw: safe(() => { if (!built || !onScreen) return; fitHeight(); measure(); flushDots(); lastK = 0; render(); }),
     get view() { return { z: V.z, cx: V.cx, cy: V.cy, W: V.W, H: V.H }; },
-    get layers() { return { places: prefs.places, cams: prefs.cams, rest: prefs.rest }; },
+    get layers() { return { places: prefs.places, cams: prefs.cams, rest: prefs.rest, outings: prefs.outings }; },
     get follow() { return prefs.follow; },
     /** The 3D terrain view: open it, close it (back to the 2D map), or ask whether it is showing. */
     open3d: safe(() => open3d()),
@@ -349,18 +350,6 @@ function measureLabels() {
 }
 
 /* ---------- building the view ---------- */
-// Verified facilities by carriageway (dogpolicies.com/answers/i-5-rest-areas-with-pet-areas-california/).
-function hasPetArea(r) {
-  return /aliso creek|buttonwillow|coalinga.*avenal|westley|dunnigan|maxwell|willows/i.test(r.en?.name || r.name);
-}
-const outings = [
-  { name: "San Elijo Lagoon · Cardiff", lat: 33.014, lon: -117.2745, detail: "lagoon", groups: ["walks"],
-    url: "https://naturecollective.org/location/nature-center-loop-trail/" },
-  { name: "Sundial Bridge · Redding", lat: 40.5908, lon: -122.3778, detail: "bridge", groups: ["photos"],
-    url: "https://www.turtlebay.org/sundial-bridge" },
-  { name: "North Wetland Walk · Willows", lat: 39.43, lon: -122.1861, detail: "wetland", groups: ["photos", "walks"],
-    url: "https://www.fws.gov/refuge/sacramento/visit-us/trails" },
-];
 let pins = [], picker, pinButton, placing = false;
 function loadPins() {
   const rows = api.store?.get("pins", []);
@@ -392,7 +381,7 @@ function selectPoint(type, item) {
 }
 function setPlacing(on) {
   placing = on;
-  pinButton.textContent = t(on ? "map.cancel" : "map.add");
+  pinButton.textContent = on ? t("map.cancel") : t("map.add");
   pinButton.setAttribute("aria-pressed", String(on));
   if (on) { close3d(); toast(t("map.tap")); mapEl.focus(); }
 }
@@ -403,21 +392,41 @@ function dropAt(x, y) {
   selectPoint("draft", { lat: LAT_N - y / U, lon: LON_W + x / (KX * U) });
   scheduleReveal();
 }
+function restLabel(r) {
+  const side = !r.side ? "map.both_directions" : r.side === 1 ? "map.northbound_side" : "map.southbound_side";
+  return cleanRest(r.name) + " · " + t(side);
+}
 function populatePicker() {
   picker.replaceChildren(new Option(t("map.picker"), ""));
   const group = (label, entries) => {
     if (!entries.length) return;
     const g = el("optgroup");
-    g.label = t("map." + label);
+    g.label = label;
     for (const [name, value] of entries) g.append(new Option(name, value));
     picker.append(g);
   };
-  group("pets", RESTS.flatMap(({item:r}, i) => hasPetArea(r) && api.data.restStatus?.(r) !== "closed"
-    ? [[cleanRest(r.name) + " · " + t(r.side === 1 ? "map.northbound_side" : "map.southbound_side"), "rest:" + i]] : []));
-  for (const category of ["photos", "walks"]) {
-    group(category, outings.flatMap((s, i) => s.groups.includes(category) ? [[s.name, "outing:" + i]] : []));
+  const st = S();
+  if (st.mode === "gps" && num(st.lat) && num(st.lon) && api.geo?.miles) {
+    const nearby = [];
+    const add = (item, label, value) => {
+      const distance = api.geo.miles(st.lat, st.lon, item.lat, item.lon);
+      if (distance <= 40) nearby.push({distance, label, value});
+    };
+    outings.forEach((stop, i) => add(stop, stop.name, "outing:" + i));
+    RESTS.forEach(({item:r}, i) => {
+      if (r.petArea && !api.data.restStatus?.(r) && (st.offRoute || restServes(r, st.dir))) {
+        add(r, restLabel(r), "rest:" + i);
+      }
+    });
+    nearby.sort((a, b) => a.distance - b.distance);
+    group(t("map.nearby_stops"), nearby.slice(0, 5).map(p => [p.label + " · " + t("map.d_mi", {d:fmtMiles(p.distance)}), p.value]));
   }
-  group("pins", pins.map((p,i) => [p.name, "pin:" + i]));
+  group(t("map.pets"), RESTS.flatMap(({item:r}, i) => r.petArea && api.data.restStatus?.(r) !== "closed"
+    ? [[restLabel(r), "rest:" + i]] : []));
+  for (const [category, label] of [["photos", t("map.photos")], ["walks", t("map.walks")]]) {
+    group(label, outings.flatMap((s, i) => s.groups.includes(category) ? [[s.name, "outing:" + i]] : []));
+  }
+  group(t("map.pins"), pins.map((p,i) => [p.name, "pin:" + i]));
 }
 function stopControls() {
   const row = el("div", "mp-stop-tools");
@@ -426,6 +435,8 @@ function stopControls() {
   pins = loadPins();
   populatePicker();
   drawPins();
+  picker.addEventListener("focus", populatePicker);
+  picker.addEventListener("pointerdown", populatePicker);
   picker.onchange = () => {
     if (!picker.value) return;
     const [type, index] = picker.value.split(":");
@@ -437,6 +448,7 @@ function stopControls() {
       setLayer("rest", true);
       selectIdx("rest", Number(index), {fly: Math.max(V.z, 18)});
     } else {
+      if (type === "outing" && !prefs.outings) setLayer("outings", true);
       selectPoint(type, (type === "pin" ? pins : outings)[Number(index)]);
       flyTo(sel.x, sel.y, Math.max(V.z, 18));
     }
@@ -446,15 +458,46 @@ function stopControls() {
   row.append(picker, pinButton);
   return row;
 }
+// Each outing's card text, written out so tools/test-i18n.html can see every key in use.
+function outingText(detail) {
+  return {
+    lagoon: t("map.lagoon"), bridge: t("map.bridge"), wetland: t("map.wetland"), cabrillo: t("map.cabrillo"),
+    pier: t("map.pier"), capistrano: t("map.capistrano"), losangeles: t("map.losangeles"), pyramid: t("map.pyramid"),
+    tejon: t("map.tejon"), romero: t("map.romero"), sanluis: t("map.sanluis"), oldsac: t("map.oldsac"),
+    crags: t("map.crags"), greenhorn: t("map.greenhorn"),
+  }[detail] || "";
+}
+function externalLink(label, url) {
+  const link = el("a", "mp-btn", label);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+function directions(p) {
+  const destination = encodeURIComponent(p.destination || `${p.lat},${p.lon}`);
+  const url = api.native?.NATIVE || /iPhone|iPad/.test(navigator.userAgent)
+    ? "https://maps.apple.com/?dirflg=d&daddr=" + destination
+    : "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + destination;
+  return externalLink(t("map.directions"), url);
+}
+function saveStopButton(p, id) {
+  const saved = pins.find(pin => pin.id === id);
+  return button("mp-btn", {
+    text: saved ? t("map.saved") : t("map.save"),
+    onClick: () => saved ? selectPoint("pin", saved) : updatePins(id, {id, name: p.name,
+      lat: p.lat, lon: p.lon, destination: p.destination}),
+  });
+}
 function pointCard(s) {
   const card = el("article", "mp-card");
   const p = s.item;
   cardTop(card, null, p.lat.toFixed(5) + ", " + p.lon.toFixed(5), p.name || t("map.pin"));
   if (s.type === "outing") {
-    card.append(el("p", "mp-text", t("map." + p.detail)));
-    const link = el("a", "mp-btn", t("map.details"));
-    link.href = p.url; link.target = "_blank"; link.rel = "noopener noreferrer";
-    card.append(link);
+    card.append(el("p", "mp-text", outingText(p.detail)));
+    const actions = el("div", "mp-acts");
+    actions.append(directions(p), saveStopButton(p, "outing-" + p.detail), externalLink(t("map.details"), p.url));
+    card.append(actions);
     return card;
   }
   const form = el("form", "mp-acts");
@@ -468,9 +511,9 @@ function pointCard(s) {
   form.onsubmit = e => {
     e.preventDefault();
     const id = p.id || crypto.randomUUID();
-    updatePins(id, {id, name: input.value.trim() || t("map.pin"), lat: p.lat, lon: p.lon});
+    updatePins(id, {...p, id, name: input.value.trim() || t("map.pin"), lat: p.lat, lon: p.lon});
   };
-  form.append(input, save);
+  form.append(input, save, directions(p));
   if (s.type === "pin") form.append(button("mp-btn", {text:t("map.remove"), onClick: () => updatePins(p.id, null)}));
   card.append(form);
   return card;
@@ -493,6 +536,7 @@ function build() {
   chipsEl.setAttribute("aria-label", t("map.show_on_the_map"));
   const chipDefs = [
     ["places", t("map.landmarks"), ICON.dots, true],
+    ["outings", t("map.outings"), glyphIcon('<path d="M0 -7 7 0 0 7 -7 0Z" fill="#126c55" stroke="white"/>'), true],
     ["cams", t("map.cameras"), glyphIcon(CAM_SVG), CAMS.length > 0],
     ["rest", t("map.rest_areas"), glyphIcon(REST_SVG), RESTS.length > 0],
   ];
@@ -625,8 +669,14 @@ function buildSvg() {
   L.ride = L.you.querySelector(".mp-ride");
   L.rideRot = L.you.querySelector(".mp-ride-rot");
   L.rideArt = L.you.querySelector(".mp-ride-art");
+  L.outings = sv("g", {class: "mp-outings"});
+  for (const stop of outings) {
+    const marker = sv("g", {transform: `translate(${X(stop.lon)} ${Y(stop.lat)})`});
+    marker.append(sv("path", {d: "M0 -7 7 0 0 7 -7 0Z", fill: "#126c55", stroke: "white", "stroke-width": 1.6}));
+    L.outings.append(marker);
+  }
   L.pins = sv("g", {class: "mp-pins"});
-  world.append(L.rest, L.cams, L.dots, L.sel, L.labels, L.cities, L.dest, L.pins, L.you);
+  world.append(L.rest, L.cams, L.dots, L.sel, L.labels, L.cities, L.dest, L.outings, L.pins, L.you);
 
   for (const c of CITIES) {
     const gEl = sv("g", { class: "mp-city r" + c.rank, display: "none" });
@@ -840,6 +890,7 @@ function render() {
   const view = [V.cx - hw, V.cy - hh, V.cx + hw, V.cy + hh];
   if (zoomed) {
     lastK = k;
+    for (const marker of L.outings.children) marker.firstChild.setAttribute("transform", `scale(${inv}) translate(-9 -11)`);
     for (const marker of L.pins.children) marker.firstChild.setAttribute("transform", `scale(${inv})`);
     layoutLabels(k);
     for (const c of CITIES) {
@@ -1380,6 +1431,16 @@ function onTap(x, y, touch) {
   }
   if (nearestPin) { selectPoint("pin", nearestPin); scheduleReveal(); return; }
   const hit = hitTest(x, y, touch ? 24 : 13);
+  if (prefs.outings) {
+    let closest = null;
+    let limit = touch ? 14 : 9;
+    if (hit) limit = Math.min(limit, Math.hypot(hit.x - wx, hit.y - wy) * kNow());
+    for (const stop of outings) {
+      const d = Math.hypot((X(stop.lon) - wx) * kNow() - 9, (Y(stop.lat) - wy) * kNow() - 11);
+      if (d < limit) { closest = stop; limit = d; }
+    }
+    if (closest) { selectPoint("outing", closest); scheduleReveal(); return; }
+  }
   if (hit) { select(hit); scheduleReveal(); return; }
   const road = roadHit(x, y, touch ? 16 : 9);
   if (road) { select(road); scheduleReveal(); return; }
@@ -1735,11 +1796,12 @@ function setLayer(name, on) {
   savePrefs();
   if (!built) return;
   applyLayers();
-  if (sel && ((sel.type === "place" && !prefs.places) || (sel.type === "cam" && !prefs.cams) || (sel.type === "rest" && !prefs.rest))) select(null);
+  if (sel && ((sel.type === "outing" && !prefs.outings) || (sel.type === "place" && !prefs.places) || (sel.type === "cam" && !prefs.cams) || (sel.type === "rest" && !prefs.rest))) select(null);
   lastK = 0;
   render();
 }
 function applyLayers() {
+  L.outings?.setAttribute("display", prefs.outings ? "inline" : "none");
   if (chipsEl) for (const b of chipsEl.querySelectorAll("[data-layer]")) b.setAttribute("aria-pressed", String(!!prefs[b.dataset.layer]));
   if (L.dots) { if (prefs.places) L.dots.removeAttribute("display"); else L.dots.setAttribute("display", "none"); }
 }
@@ -1934,12 +1996,19 @@ function restCard(r) {
   const name = cleanRest(r.name) || (city ? t("map.rest_area_near_city", { city }) : t("map.rest_area"));
   cardTop(card, icon, [t("map.rest_area"), side].join(" · "), name);
   const facts = [];
-  if (hasPetArea(r)) facts.push(t("map.petarea"));
+  if (r.petArea) facts.push(t("map.petarea"));
   if (r.toilets) facts.push(t("map.restrooms"));
-  if (/closed/i.test(r.name || "")) facts.push(t("map.listed_as_closed"));
+  const status = api.data.restStatus?.(r);
+  if (status === "partial") facts.push(t("main.partly_closed_caltrans_says"));
+  if (status === "truck_only") facts.push(t("main.trucks_only_caltrans_says"));
+  if (status === "closed" || /closed/i.test(r.name || "")) facts.push(t("map.listed_as_closed"));
   if (city && !name.includes(city)) facts.push(t("map.near_city", { city }));
   if (facts.length) card.append(el("p", "mp-text mp-facts", facts.join(" · ")));
   const acts = el("div", "mp-acts");
+  if (num(r.lat) && num(r.lon)) {
+    acts.append(directions(r), saveStopButton({...r, name: name + " · " + side}, "rest-" + r.m + "-" + r.side));
+  }
+  acts.append(externalLink(t("map.conditions"), "https://quickmap.dot.ca.gov/"));
   acts.append(stepButtons("rest", t("map.rest_area_2")));
   card.append(acts);
   return card;

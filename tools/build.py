@@ -90,8 +90,14 @@ def load_optional(name):
 def rest_with_status(rows, today):
     """REST rows with the Caltrans status overrides of tools/rest-status.json applied (matched by name, side and mile)."""
     import datetime
-    over = load_optional("rest-status.json").get("overrides", [])
+    snapshot = load_optional("rest-status.json")
+    over = snapshot.get("overrides", [])
     out = [dict(r) for r in rows]
+    for r in out:
+        if r["kind"] == "rest_area" and [r.get("lat"), r.get("lon")] in snapshot.get("pet_area_points", []):
+            r["petArea"] = True
+        if r["kind"] == "rest_area" and r["m"] in snapshot.get("both_directions_miles", []):
+            r["side"] = 0
     for o in over:
         if o.get("status") not in REST_STATUSES or not str(o.get("src", "")).startswith("https://"):
             warn.append(f"rest status ignored (needs a closed/partial/truck_only status and a source link): {o.get('name')}")
@@ -105,7 +111,7 @@ def rest_with_status(rows, today):
             continue
         if o.get("until") and str(o["until"]) < today.isoformat():
             continue  # Caltrans' reopening date has passed
-        hit = [r for r in out if r["name"] == o["name"] and r.get("side") == o.get("side") and abs(r["m"] - o["m"]) < 0.5]
+        hit = [r for r in out if r["name"] == o["name"] and r.get("side") in (0, o.get("side")) and abs(r["m"] - o["m"]) < 0.5]
         if not hit:
             warn.append(f"rest status matches no rest area: {o.get('name')} mile {o.get('m')}")
         for r in hit:

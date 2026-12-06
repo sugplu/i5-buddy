@@ -1,6 +1,111 @@
 {
+ "pet_area_points": [
+  [
+   33.26857,
+   -117.43608
+  ],
+  [
+   33.273,
+   -117.44357
+  ],
+  [
+   35.41774,
+   -119.42384
+  ],
+  [
+   35.41797,
+   -119.42277
+  ],
+  [
+   36.08949,
+   -120.11357
+  ],
+  [
+   36.0899,
+   -120.11567
+  ],
+  [
+   36.8629,
+   -120.78324
+  ],
+  [
+   36.86392,
+   -120.78263
+  ],
+  [
+   37.58157,
+   -121.323
+  ],
+  [
+   37.58367,
+   -121.32288
+  ],
+  [
+   38.67171,
+   -121.61163
+  ],
+  [
+   38.89183,
+   -121.97711
+  ],
+  [
+   38.89295,
+   -121.97933
+  ],
+  [
+   39.24057,
+   -122.18059
+  ],
+  [
+   39.24159,
+   -122.18351
+  ],
+  [
+   39.5922,
+   -122.20823
+  ],
+  [
+   39.59263,
+   -122.21032
+  ],
+  [
+   39.9459,
+   -122.19905
+  ],
+  [
+   39.94796,
+   -122.20135
+  ],
+  [
+   40.25134,
+   -122.26096
+  ],
+  [
+   40.27037,
+   -122.27033
+  ],
+  [
+   40.91797,
+   -122.39785
+  ],
+  [
+   41.47737,
+   -122.45644
+  ],
+  [
+   41.47788,
+   -122.45527
+  ],
+  [
+   41.8525,
+   -122.57156
+  ]
+ ],
+ "both_directions_miles": [
+  785.79
+ ],
  "_note": "Rest-area status overrides read by tools/build.py (REST[].status, .src, .until). Written by tools/rest_status.py from Caltrans QuickMap's rest area file; only rest areas that are not open are listed. build.py ignores an entry older than REST_STATUS_DAYS or past its reopening date: run tools/rest_status.py right before a release.",
- "checked": "2026-11-24",
+ "checked": "2026-12-06",
  "source": "https://quickmap.dot.ca.gov/data/srra.kml",
  "i5_rest_areas_in_feed": 28,
  "overrides": [
@@ -12,7 +117,7 @@
    "since": "",
    "until": "",
    "src": "https://quickmap.dot.ca.gov/data/srra.kml",
-   "checked": "2026-11-24",
+   "checked": "2026-12-06",
    "note": "Caltrans QuickMap: TEJON PASS REST AREA - Northbound: Closed due to Rest Area Maintenance No estimate for when facility will re-open."
   },
   {
@@ -23,19 +128,8 @@
    "since": "",
    "until": "",
    "src": "https://quickmap.dot.ca.gov/data/srra.kml",
-   "checked": "2026-11-24",
+   "checked": "2026-12-06",
    "note": "Caltrans QuickMap: O'BRIEN REST AREA - Northbound: Closed due to Rest Area Closure No estimate for when facility will re-open."
-  },
-  {
-   "m": 753.12,
-   "side": 1,
-   "name": "Weed Airport Rest Area",
-   "status": "closed",
-   "since": "",
-   "until": "",
-   "src": "https://quickmap.dot.ca.gov/data/srra.kml",
-   "checked": "2026-11-24",
-   "note": "Caltrans QuickMap: WEED AIRPORT REST AREA - Northbound: Closed due to Maintenance Operation No estimate for when facility will re-open."
   }
  ]
 }
