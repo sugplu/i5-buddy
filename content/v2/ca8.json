@@ -9,7 +9,7 @@
    "name": "Old Shasta",
    "cat": "hist",
    "visible": false,
-   "text": "Highway 299 leads to Shasta, about six miles west of Redding. In the 1850s it was the largest town in the area and the county seat, home to some 3,500 people. Then in 1873 the railroad bypassed it for Redding, and Shasta faded into a near ghost town. Its row of Gold Rush brick buildings is now a state historic park.",
+   "text": "Highway 299 leads to Shasta, about six miles west of Redding. In the 1850s it was the largest town in the area and the county seat, home to some 3,500 people. Then in 1872 the railroad bypassed it for Redding, and Shasta faded into a near ghost town. Its row of Gold Rush brick buildings is now a state historic park.",
    "more": "State Parks calls it the Queen City of California's northern mining district. It was a major shipping point for the mule trains and stagecoaches that served the mining towns of northern California. Shasta lost the county seat to Redding in 1888. Its courthouse has been restored to the way it looked in 1861 and now holds exhibits and a collection of historic California art. It also has a Masonic lodge described as the oldest in California. Poet Joaquin Miller wrote about being jailed here for horse stealing and escaping with help from his Native American wife. The 2018 Carr Fire destroyed the old elementary school and damaged the cemetery.",
    "spot": null,
    "months": null,
@@ -17,16 +17,16 @@
    "src": "https://en.wikipedia.org/wiki/Shasta,_California",
    "src2": "https://www.parks.ca.gov/?page_id=456",
    "name_es": "Old Shasta",
-   "text_es": "La Highway 299 lleva a Shasta, a unas seis millas al oeste de Redding. En la década de 1850 era el pueblo más grande de la zona y la cabecera del condado, con unos 3,500 habitantes. Luego, en 1873, el ferrocarril lo dejó de lado y pasó por Redding, y Shasta fue quedando casi como un pueblo fantasma. Su hilera de edificios de ladrillo de la fiebre del oro es hoy un parque histórico estatal.",
+   "text_es": "La Highway 299 lleva a Shasta, a unas seis millas al oeste de Redding. En la década de 1850 era el pueblo más grande de la zona y la cabecera del condado, con unos 3,500 habitantes. Luego, en 1872, el ferrocarril lo dejó de lado y pasó por Redding, y Shasta fue quedando casi como un pueblo fantasma. Su hilera de edificios de ladrillo de la fiebre del oro es hoy un parque histórico estatal.",
    "more_es": "State Parks lo llama la Ciudad Reina del distrito minero del norte de California. Era un importante punto de embarque para las recuas de mulas y las diligencias que daban servicio a los pueblos mineros del norte de California. Shasta perdió la cabecera del condado frente a Redding en 1888. Su juzgado fue restaurado tal como se veía en 1861 y hoy alberga exhibiciones y una colección de arte histórico de California. También tiene una logia masónica que se describe como la más antigua de California. El poeta Joaquin Miller escribió que lo encarcelaron aquí por robar caballos y que escapó con la ayuda de su esposa indígena. El incendio Carr de 2018 destruyó la antigua escuela primaria y dañó el cementerio.",
    "es_src": {
     "name": "2f4792b805",
-    "text": "c39fb4cb43",
+    "text": "01816cae2b",
     "more": "6caa520826"
    },
    "kids": "About six miles west of Redding is the old town of Shasta. In the 1850s it was the biggest town around, with some 3,500 people. Then the railroad went to Redding instead, and Shasta got very quiet. Its row of old brick buildings is now a state park. Would you rather live in a busy town or a quiet one?",
    "kids_es": "A unas seis millas al oeste de Redding está el viejo pueblo de Shasta. En la década de 1850 era el pueblo más grande de la zona, con unos 3,500 habitantes. Luego el ferrocarril pasó por Redding, y Shasta se fue quedando muy callado. Su hilera de edificios de ladrillo es hoy un parque histórico estatal. ¿Ustedes preferirían vivir en un pueblo con mucho movimiento o en uno tranquilo?",
-   "kids_src": "c39fb4cb43"
+   "kids_src": "01816cae2b"
   },
   {
    "state": "CA",
@@ -310,7 +310,7 @@
    "name": "Lake Shasta Caverns",
    "cat": "stop",
    "visible": false,
-   "text": "Getting to these limestone caves takes a catamaran ride across the lake's McCloud arm and then a bus ride up a steep mountain road. The caves sit about 900 feet above the lake. Inside, the words James Richardson wrote on the wall on November 11, 1878, claiming the discovery, are still clearly legible.",
+   "text": "Getting to these limestone caves takes a catamaran ride across the lake's McCloud arm and then a bus ride up a steep mountain road. The caves sit about 900 feet above the lake. Inside, the words James Richardson wrote on the wall on November 3, 1878, claiming the discovery, are still clearly legible.",
    "more": "Richardson worked for the federal fish hatchery on the McCloud River, and the caves were once called Baird Cave, after U.S. Fisheries Commissioner Spencer Fullerton Baird. The caverns were already part of life for the Wintu people, who lived in the area. Until 1964, only a few hardy cavers squeezed in, through a hole in the ceiling barely big enough for one person. To open the caves to visitors, workers blasted a tunnel into the mountain and broke into a room nobody knew about, now called the Discovery Room. It contains every type of limestone formation found there. In 2012 the caverns became a National Natural Landmark. The exit is at O'Brien, named for Con O'Brien, who ran a resort here.",
    "spot": null,
    "months": null,
@@ -318,16 +318,16 @@
    "src": "https://www.lakeshastacaverns.com/",
    "src2": "https://en.wikipedia.org/wiki/Lake_Shasta_Caverns",
    "name_es": "Lake Shasta Caverns",
-   "text_es": "Para llegar a estas cuevas de piedra caliza hay que cruzar en catamarán el brazo McCloud del lago y luego subir en autobús por un camino de montaña empinado. Las cuevas están a unos 900 pies sobre el lago. Adentro, todavía se leen con claridad las palabras que James Richardson escribió en la pared el 11 de noviembre de 1878 para reclamar el descubrimiento.",
+   "text_es": "Para llegar a estas cuevas de piedra caliza hay que cruzar en catamarán el brazo McCloud del lago y luego subir en autobús por un camino de montaña empinado. Las cuevas están a unos 900 pies sobre el lago. Adentro, todavía se leen con claridad las palabras que James Richardson escribió en la pared el 3 de noviembre de 1878 para reclamar el descubrimiento.",
    "more_es": "Richardson trabajaba en el criadero federal de peces del río McCloud, y las cuevas antes se llamaban Baird Cave, por el comisionado de Pesca de Estados Unidos Spencer Fullerton Baird. Las cavernas ya formaban parte de la vida de los wintu, que vivían en la zona. Hasta 1964, solo unos cuantos exploradores resistentes entraban, por un hoyo en el techo apenas del tamaño de una persona. Para abrir las cuevas al público, los trabajadores abrieron un túnel con explosivos en la montaña y dieron con una sala que nadie conocía, hoy llamada Discovery Room. Contiene todos los tipos de formaciones de piedra caliza que hay allí. En 2012 las cavernas fueron declaradas National Natural Landmark. La salida está en O'Brien, llamado así por Con O'Brien, que tenía un centro turístico aquí.",
    "es_src": {
     "name": "db6064edfc",
-    "text": "2f7edfd8bc",
+    "text": "ac14dc8942",
     "more": "4e079a2167"
    },
    "kids": "To reach these limestone caves, people ride a boat across an arm of the lake. Then a bus climbs a steep mountain road. The caves sit about 900 feet above the lake. Inside, a man named James Richardson wrote on the wall in 1878 to say he found them, and you can still read it. What would you write if you found a cave?",
    "kids_es": "Para llegar a estas cuevas de piedra caliza, se cruza en catamarán un brazo del lago y luego se sube en autobús por un camino de montaña empinado. Las cuevas están a unos 900 pies sobre el lago. Adentro todavía se leen las palabras que James Richardson escribió en la pared en 1878 para decir que él las descubrió. ¿Qué escribirían ustedes si encontraran una cueva?",
-   "kids_src": "2f7edfd8bc"
+   "kids_src": "ac14dc8942"
   },
   {
    "state": "CA",
@@ -472,7 +472,7 @@
    "name": "The upper Sacramento River",
    "cat": "nature",
    "visible": true,
-   "text": "The river beside the freeway is the upper Sacramento. It begins near Mount Shasta, where its North, Middle and South forks meet, passes through Lake Siskiyou, and then runs about 60 miles through this canyon, past Dunsmuir and Castella, to Shasta Lake near Lakehead. Up here it is a blue ribbon trout stream, where wild rainbow trout abound.",
+   "text": "The river beside the freeway is the upper Sacramento. It begins near Mount Shasta, where its North, Middle and South forks meet, passes through Lake Siskiyou, and then runs about 40 miles through this canyon, past Dunsmuir and Castella, to Shasta Lake near Lakehead. Up here it is a blue ribbon trout stream, where wild rainbow trout abound.",
    "more": "Anglers come from all over the world to fish it. Five-pound trout have often been caught right in Dunsmuir. This stretch supplies about 15 percent of the water flowing into Shasta Lake, water that later becomes part of the Central Valley Project and is sent on through the valley. Salmon once spawned up here too, until dams built in the 20th century cut them off from the whole upper river.",
    "spot": null,
    "months": null,
@@ -480,16 +480,16 @@
    "src": "https://en.wikipedia.org/wiki/Sacramento_River",
    "src2": "https://en.wikipedia.org/wiki/Dunsmuir,_California",
    "name_es": "El alto río Sacramento",
-   "text_es": "El río junto a la autopista es el alto Sacramento. Nace cerca de Mount Shasta, donde se juntan sus brazos North, Middle y South, pasa por el lago Siskiyou y luego corre unas 60 millas por este cañón, pasando por Dunsmuir y Castella, hasta el lago Shasta cerca de Lakehead. Aquí arriba es un río de truchas de primera categoría, donde abunda la trucha arcoíris silvestre.",
+   "text_es": "El río junto a la autopista es el alto Sacramento. Nace cerca de Mount Shasta, donde se juntan sus brazos North, Middle y South, pasa por el lago Siskiyou y luego corre unas 40 millas por este cañón, pasando por Dunsmuir y Castella, hasta el lago Shasta cerca de Lakehead. Aquí arriba es un río de truchas de primera categoría, donde abunda la trucha arcoíris silvestre.",
    "more_es": "Pescadores de todo el mundo vienen a pescar aquí. Muchas veces se han pescado truchas de cinco libras en pleno Dunsmuir. Este tramo aporta cerca del 15 por ciento del agua que llega al lago Shasta, agua que después pasa a formar parte del Proyecto del Valle Central y se envía a lo largo del valle. Antes el salmón también desovaba aquí arriba, hasta que las presas construidas en el siglo XX le cortaron el paso a todo el alto río.",
    "es_src": {
     "name": "b59bfe7f6e",
-    "text": "096bf6ff39",
+    "text": "1bef4a38eb",
     "more": "7101241ecd"
    },
-   "kids": "The river beside the freeway is the upper Sacramento River. It begins near Mount Shasta, where three forks meet. Then it runs about 60 miles through this canyon to Shasta Lake. It is known as a blue ribbon trout stream, and wild rainbow trout are plentiful here. Look for the river running beside the freeway.",
-   "kids_es": "El río junto a la autopista es el alto Sacramento. Nace cerca de Mount Shasta, donde se juntan tres brazos. Luego corre unas 60 millas por este cañón hasta el lago Shasta. Aquí abunda la trucha arcoíris silvestre. Busquen el río que corre junto a la autopista.",
-   "kids_src": "096bf6ff39"
+   "kids": "The river beside the freeway is the upper Sacramento River. It begins near Mount Shasta, where three forks meet. Then it runs about 40 miles through this canyon to Shasta Lake. It is known as a blue ribbon trout stream, and wild rainbow trout are plentiful here. Look for the river running beside the freeway.",
+   "kids_es": "El río junto a la autopista es el alto Sacramento. Nace cerca de Mount Shasta, donde se juntan tres brazos. Luego corre unas 40 millas por este cañón hasta el lago Shasta. Aquí abunda la trucha arcoíris silvestre. Busquen el río que corre junto a la autopista.",
+   "kids_src": "1bef4a38eb"
   },
   {
    "state": "CA",
@@ -719,7 +719,7 @@
    "name": "Dunsmuir, the railroad town",
    "cat": "town",
    "visible": true,
-   "text": "Dunsmuir was a railroad town first, nicknamed Pusher, because extra steam engines were added here to push trains up the steep grades north of town. In 1888, Alexander Dunsmuir, son of a British Columbia coal baron, offered the town a fountain if it would take his name. Its slogan calls it the Home of the Best Water on Earth, filtered through Mount Shasta's lava.",
+   "text": "Dunsmuir was a railroad town first, nicknamed Pusher, because extra steam engines were added here to push trains up the steep grades north of town. In 1886, Alexander Dunsmuir, son of a British Columbia coal baron, offered the town a fountain if it would take his name. Its slogan calls it the Home of the Best Water on Earth, filtered through Mount Shasta's lava.",
    "more": "The first Dunsmuir stop was just a boxcar, farther south. In the early 1900s, Dunsmuir was the largest town in Siskiyou County, and for a long time the largest California city north of Sacramento. When the railroad switched from steam to diesel in the 1950s, it no longer needed so many workers here, and the town shrank. That left downtown looking much as it did in the 1920s and 1930s, and it is now a historic district. The depot houses a railroad museum, and the town still has an operating turntable. Three drinking fountains line Dunsmuir Avenue.",
    "spot": null,
    "months": null,
@@ -727,16 +727,16 @@
    "src": "https://en.wikipedia.org/wiki/Dunsmuir,_California",
    "src2": "https://en.wikipedia.org/wiki/Dunsmuir_station",
    "name_es": "Dunsmuir, el pueblo del ferrocarril",
-   "text_es": "Dunsmuir fue primero un pueblo ferroviario, apodado Pusher, porque aquí se añadían locomotoras de vapor adicionales para empujar los trenes por las pendientes empinadas al norte del pueblo. En 1888, Alexander Dunsmuir, hijo de un magnate del carbón de British Columbia, le ofreció al pueblo una fuente si adoptaba su nombre. Su lema lo llama el Hogar de la Mejor Agua de la Tierra, filtrada por la lava de Mount Shasta.",
+   "text_es": "Dunsmuir fue primero un pueblo ferroviario, apodado Pusher, porque aquí se añadían locomotoras de vapor adicionales para empujar los trenes por las pendientes empinadas al norte del pueblo. En 1886, Alexander Dunsmuir, hijo de un magnate del carbón de British Columbia, le ofreció al pueblo una fuente si adoptaba su nombre. Su lema lo llama el Hogar de la Mejor Agua de la Tierra, filtrada por la lava de Mount Shasta.",
    "more_es": "La primera parada de Dunsmuir era solo un vagón de carga, más al sur. A principios del siglo XX, Dunsmuir era el pueblo más grande del condado de Siskiyou, y por mucho tiempo la ciudad más grande de California al norte de Sacramento. Cuando el ferrocarril cambió del vapor al diésel en la década de 1950, ya no necesitaba tantos trabajadores aquí, y el pueblo se encogió. Eso dejó el centro con un aspecto muy parecido al de las décadas de 1920 y 1930, y hoy es un distrito histórico. La estación alberga un museo del ferrocarril, y el pueblo todavía tiene una plataforma giratoria en funcionamiento. Tres bebederos se encuentran a lo largo de Dunsmuir Avenue.",
    "es_src": {
     "name": "67065f64a6",
-    "text": "8972a3ec6c",
+    "text": "297265eb91",
     "more": "40652afae5"
    },
-   "kids": "Dunsmuir was a railroad town first. Its nickname was Pusher. Extra steam engines were added here to push trains up the steep hills north of town. In 1888, a man named Alexander Dunsmuir offered the town a fountain if it would take his name. The town's water is filtered through Mount Shasta's lava. Would you trade your town's name for a fountain?",
-   "kids_es": "Dunsmuir fue primero un pueblo del ferrocarril. Su apodo era Pusher, porque aquí se añadían locomotoras de vapor para empujar los trenes por las pendientes empinadas al norte del pueblo. En 1888, Alexander Dunsmuir le ofreció al pueblo una fuente si tomaba su nombre. ¿Qué les gustaría recibir a cambio de ponerle su nombre a un pueblo?",
-   "kids_src": "8972a3ec6c"
+   "kids": "Dunsmuir was a railroad town first. Its nickname was Pusher. Extra steam engines were added here to push trains up the steep hills north of town. In 1886, a man named Alexander Dunsmuir offered the town a fountain if it would take his name. The town's water is filtered through Mount Shasta's lava. Would you trade your town's name for a fountain?",
+   "kids_es": "Dunsmuir fue primero un pueblo del ferrocarril. Su apodo era Pusher, porque aquí se añadían locomotoras de vapor para empujar los trenes por las pendientes empinadas al norte del pueblo. En 1886, Alexander Dunsmuir le ofreció al pueblo una fuente si tomaba su nombre. ¿Qué les gustaría recibir a cambio de ponerle su nombre a un pueblo?",
+   "kids_src": "297265eb91"
   },
   {
    "state": "CA",
@@ -882,7 +882,7 @@
    "cat": "town",
    "visible": false,
    "text": "Highway 89 heads east to McCloud, a lumber company town on the southern slope of Mount Shasta. For decades the company mill supplied the homes with electricity and even steam heat. The houses passed to private owners in 1965, and the mill closed for good in 2002.",
-   "more": "The first mill here, built in 1892, failed because hauling lumber over the hills by oxen was too hard. The McCloud River Railroad, founded in 1895, solved that problem. The McCloud River rises on the east side of Mount Shasta and runs 77 miles south to Shasta Lake. In 2006, Nestle began planning a bottled water plant using spring water from Mount Shasta; after local protests, it opened a plant in Sacramento instead. Part of downtown McCloud is on the National Register of Historic Places. A statue called Joaquin's Book stands in McCloud's Hoo Hoo Park, near where poet Joaquin Miller lived with the Wintu.",
+   "more": "The first mill here, built in 1892, failed because hauling lumber over the hills by oxen was too hard. The McCloud River Railroad, founded in 1897, solved that problem. The McCloud River rises on the east side of Mount Shasta and runs 77 miles south to Shasta Lake. In 2006, Nestle began planning a bottled water plant using spring water from Mount Shasta; after local protests, it opened a plant in Sacramento instead. Part of downtown McCloud is on the National Register of Historic Places. A statue called Joaquin's Book stands in McCloud's Hoo Hoo Park, near where poet Joaquin Miller lived with the Wintu.",
    "spot": null,
    "months": null,
    "wiki": "McCloud, California",
@@ -890,11 +890,11 @@
    "src2": "https://en.wikipedia.org/wiki/McCloud,_California",
    "name_es": "McCloud, un pueblo de compañía",
    "text_es": "La Highway 89 va al este hacia McCloud, un pueblo de una compañía maderera en la ladera sur de Mount Shasta. Durante décadas, el aserradero de la compañía les dio a las casas electricidad y hasta calefacción de vapor. Las casas pasaron a manos de dueños particulares en 1965, y el aserradero cerró definitivamente en 2002.",
-   "more_es": "El primer aserradero de aquí, construido en 1892, fracasó porque transportar la madera por las colinas con bueyes era demasiado difícil. El McCloud River Railroad, fundado en 1895, resolvió ese problema. El río McCloud nace en el lado este de Mount Shasta y corre 77 millas al sur hasta el lago Shasta. En 2006, Nestle empezó a planear una planta de agua embotellada con agua de manantial de Mount Shasta; tras las protestas locales, abrió una planta en Sacramento. Parte del centro de McCloud está en el Registro Nacional de Lugares Históricos. Una estatua llamada Joaquin's Book se encuentra en Hoo Hoo Park de McCloud, cerca de donde el poeta Joaquin Miller vivió con los wintu.",
+   "more_es": "El primer aserradero de aquí, construido en 1892, fracasó porque transportar la madera por las colinas con bueyes era demasiado difícil. El McCloud River Railroad, fundado en 1897, resolvió ese problema. El río McCloud nace en el lado este de Mount Shasta y corre 77 millas al sur hasta el lago Shasta. En 2006, Nestle empezó a planear una planta de agua embotellada con agua de manantial de Mount Shasta; tras las protestas locales, abrió una planta en Sacramento. Parte del centro de McCloud está en el Registro Nacional de Lugares Históricos. Una estatua llamada Joaquin's Book se encuentra en Hoo Hoo Park de McCloud, cerca de donde el poeta Joaquin Miller vivió con los wintu.",
    "es_src": {
     "name": "ac0f9b4ea7",
     "text": "6e4a910de6",
-    "more": "fd83cc657d"
+    "more": "ff4a34d585"
    },
    "kids": "Highway 89 goes east to McCloud, a lumber town on Mount Shasta's southern slope. For many years the lumber mill gave the homes their electricity. It even gave them steam heat! The mill closed in 2002. How would you like your house heated by a mill?",
    "kids_es": "La Highway 89 va al este hacia McCloud, un pueblo maderero en la ladera sur de Mount Shasta. Durante décadas, el aserradero les dio a las casas electricidad. Hasta les daba calefacción de vapor. El aserradero cerró en 2002. ¿Cómo sería tener la casa calentada por un aserradero?",
@@ -942,7 +942,7 @@
    "cat": "town",
    "visible": true,
    "text": "This town was called Strawberry Valley, then Berryvale, then Sisson, after Justin Sisson, who gave the land for the railroad station. It officially became the City of Mount Shasta in 1925. It sits at about 3,600 feet, less than 9 miles from the summit, and gets nearly 103 inches of snow in a typical winter.",
-   "more": "Justin Sisson ran the Strawberry Valley stage inn, and the railroad's completion in 1887 brought tourists, loggers and new residents. In the early 1900s, many Italian immigrants came to work in the timber industry. The city incorporated in 1905. Anita Loos, the writer behind Gentlemen Prefer Blondes, was born in Sisson in 1888. The snowiest year on record was 1952, with 349.6 inches. Shasta Abbey, a Buddhist training monastery, sits just north of town, and the first Black Bear Diner opened here in 1995.",
+   "more": "Justin Sisson ran the Strawberry Valley stage inn, and the railroad's completion in 1887 brought tourists, loggers and new residents. In the early 1900s, many Italian immigrants came to work in the timber industry. The city incorporated in 1905. Anita Loos, the writer behind Gentlemen Prefer Blondes, was born in Sisson in 1889. The snowiest year on record was 1952, with 349.6 inches. Shasta Abbey, a Buddhist training monastery, sits just north of town, and the first Black Bear Diner opened here in 1995.",
    "spot": null,
    "months": null,
    "wiki": "Mount Shasta, California",
@@ -950,11 +950,11 @@
    "src2": "https://en.wikipedia.org/wiki/Mount_Shasta,_California",
    "name_es": "Mount Shasta City",
    "text_es": "Este pueblo se llamó Strawberry Valley, luego Berryvale, y después Sisson, por Justin Sisson, quien donó el terreno para la estación del ferrocarril. Se convirtió oficialmente en la City of Mount Shasta en 1925. Está a unos 3,600 pies de altura, a menos de 9 millas de la cumbre, y recibe casi 103 pulgadas de nieve en un invierno típico.",
-   "more_es": "Justin Sisson administraba la posada de diligencias de Strawberry Valley, y la terminación del ferrocarril en 1887 trajo turistas, leñadores y nuevos residentes. A principios del siglo XX, muchos inmigrantes italianos llegaron a trabajar en la industria maderera. La ciudad se incorporó en 1905. Anita Loos, la escritora de Gentlemen Prefer Blondes, nació en Sisson en 1888. El año con más nieve registrado fue 1952, con 349.6 pulgadas. Shasta Abbey, un monasterio budista de formación, está justo al norte del pueblo, y el primer Black Bear Diner abrió aquí en 1995.",
+   "more_es": "Justin Sisson administraba la posada de diligencias de Strawberry Valley, y la terminación del ferrocarril en 1887 trajo turistas, leñadores y nuevos residentes. A principios del siglo XX, muchos inmigrantes italianos llegaron a trabajar en la industria maderera. La ciudad se incorporó en 1905. Anita Loos, la escritora de Gentlemen Prefer Blondes, nació en Sisson en 1889. El año con más nieve registrado fue 1952, con 349.6 pulgadas. Shasta Abbey, un monasterio budista de formación, está justo al norte del pueblo, y el primer Black Bear Diner abrió aquí en 1995.",
    "es_src": {
     "name": "aa836ac43e",
     "text": "891a4a40cc",
-    "more": "5a7e2c0c74"
+    "more": "8cc7da10e4"
    },
    "kids": "This town has had lots of names. It was Strawberry Valley, then Berryvale, then Sisson. In 1925 it became the City of Mount Shasta. It is less than 9 miles from the top of the mountain. In a usual winter, it gets nearly 103 inches of snow. If you named a town, would you pick a berry name too?",
    "kids_es": "Este pueblo tuvo varios nombres, como Strawberry Valley, Berryvale y Sisson. En 1925 se convirtió en la City of Mount Shasta. Está a menos de 9 millas de la cumbre. En un invierno típico recibe casi 103 pulgadas de nieve. ¿Qué harían ustedes con tanta nieve?",

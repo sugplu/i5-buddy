@@ -1406,7 +1406,7 @@
     "Why did the lagoon get sick?",
     "Did it get fixed?"
    ],
-   "a": "A century of roads and building blocked the tides, and the lagoon silted up with only five kinds of fish left. A restoration that began in 1997 reopened it to the sea.",
+   "a": "A century of roads and building blocked the tides, and the lagoon silted up with only five kinds of fish left. A restoration finished in 1997 reopened it to the sea.",
    "quote": "After homesteaders arrived in the 1870s, a century of roads and building projects blocked the tides.",
    "kind": "history"
   },
@@ -1533,7 +1533,7 @@
     "Is that plant a big deal for drinking water?",
     "How much water is that?"
    ],
-   "a": "About 7 percent of what the San Diego region uses. It opened in 2015 as the largest desalination plant in the Western Hemisphere.",
+   "a": "About 10 percent of what the San Diego region uses. It opened in 2015 as the largest desalination plant in the Western Hemisphere.",
    "quote": "opened in 2015 as the largest in the Western Hemisphere",
    "kind": "size"
   },
@@ -1544,8 +1544,8 @@
     "Was it hard to build, Mom?",
     "Was it expensive?"
    ],
-   "a": "Nearly 14 years to permit, design and build. It cost about $1 billion with its pipelines and survived five lawsuits.",
-   "quote": "The desalination plant took nearly 14 years to permit, design and build, cost about $1 billion with its pipelines, and survived five lawsuits",
+   "a": "Nearly 14 years to permit, design and build. It cost about $1 billion with its pipelines and survived 14 legal challenges.",
+   "quote": "The desalination plant took nearly 14 years to permit, design and build, cost about $1 billion with its pipelines, and survived 14 legal challenges",
    "kind": "history"
   },
   {
@@ -2137,7 +2137,7 @@
     "Are they gone yet?"
    ],
    "a": "Crews are taking the plant apart, and removal of the domes was set to begin in 2027. So they may be partly or entirely gone.",
-   "quote": "Crews are taking it apart, and removal of the domes was set to begin in 2027, so they may be partly or entirely gone.",
+   "quote": "Crews are taking it apart, and removal of the domes was set to begin in 2026 and finish by late 2027, so they may be partly or entirely gone.",
    "kind": "today"
   },
   {
@@ -3723,8 +3723,8 @@
     "Who was Downey anyway?",
     "Why's it called that?"
    ],
-   "a": "Downey is named for John Gately Downey, the youngest governor California ever had.",
-   "quote": "Downey, southwest of the freeway, is named for John Gately Downey, the youngest governor California ever had.",
+   "a": "Downey is named for John Gately Downey, California's first governor born outside the United States.",
+   "quote": "Downey, southwest of the freeway, is named for John Gately Downey, California's first governor born outside the United States.",
    "kind": "name"
   },
   {
@@ -4692,7 +4692,7 @@
     "What was its old name, Dad?",
     "Old names?"
    ],
-   "a": "It was first Wixánga, a Fernandeño Tongva village. Later it was called Roscoe, until residents chose Sun Valley in 1950.",
+   "a": "It was first Wixánga, a Fernandeño Tongva village. Later it was called Roscoe, until residents chose Sun Valley in 1948.",
    "quote": "Long before it was Sun Valley, this was Wixánga, a Fernandeño Tongva village whose name means something like place of the thorns",
    "kind": "history"
   },
@@ -5810,8 +5810,8 @@
     "Is the big dam really huge, like how tall?",
     "How big is the dam?"
    ],
-   "a": "Castaic Dam was finished in 1973. It rises 340 feet and stretches nearly a mile.",
-   "quote": "Castaic Dam, finished in 1973, rises 340 feet and stretches nearly a mile, holding Castaic Lake",
+   "a": "Castaic Dam was finished in 1973. It rises 425 feet and stretches nearly a mile.",
+   "quote": "Castaic Dam, finished in 1973, rises 425 feet and stretches nearly a mile, holding Castaic Lake",
    "kind": "size"
   },
   {
@@ -13850,8 +13850,8 @@
     "How'd this town even begin, Dad?",
     "Who started Elk Grove?"
    ],
-   "a": "Elk Grove began in 1850 as a stagecoach stop for travelers between Sacramento and the Bay Area, when James Hall opened the Elk Grove Hotel.",
-   "quote": "began in 1850 as a stagecoach stop for travelers between Sacramento and the Bay Area, when James Hall opened the Elk Grove Hotel",
+   "a": "Elk Grove began in 1850 as a stagecoach stop for travelers between Sacramento and Stockton, when James Hall opened the Elk Grove Hotel.",
+   "quote": "began in 1850 as a stagecoach stop for travelers between Sacramento and Stockton, when James Hall opened the Elk Grove Hotel",
    "kind": "history"
   },
   {
@@ -14144,8 +14144,8 @@
     "Was there another bridge, Dad?",
     "Did trains use it?"
    ],
-   "a": "A 1911 railroad bridge stood here first. Trains kept crossing the Tower Bridge until 1962.",
-   "quote": "It replaced a 1911 railroad bridge, and trains crossed it until 1962.",
+   "a": "A 1911 railroad bridge stood here first. Trains kept crossing the Tower Bridge until 1963.",
+   "quote": "It replaced a 1911 railroad bridge, and trains crossed it until 1963.",
    "kind": "history"
   },
   {
@@ -14532,7 +14532,7 @@
     "How old is that stuff, is it really old?",
     "When did they build it?"
    ],
-   "a": "The Sacramento Weir was built in 1916, and the two-mile-long Fremont Weir was finished in 1929.",
+   "a": "The Sacramento Weir was built in 1916, and the two-mile-long Fremont Weir was finished in 1924.",
    "quote": "The two main weirs are the Sacramento Weir, built in 1916",
    "kind": "age"
   },
@@ -18110,8 +18110,8 @@
     "Why is nobody living there, Dad?",
     "Why did it die out?"
    ],
-   "a": "In the 1850s it was the biggest town in the area, with about 3,500 people. Then in 1873 the railroad bypassed it for Redding, and Shasta faded into a near ghost town.",
-   "quote": "Then in 1873 the railroad bypassed it for Redding, and Shasta faded into a near ghost town.",
+   "a": "In the 1850s it was the biggest town in the area, with about 3,500 people. Then in 1872 the railroad bypassed it for Redding, and Shasta faded into a near ghost town.",
+   "quote": "Then in 1872 the railroad bypassed it for Redding, and Shasta faded into a near ghost town.",
    "kind": "history"
   },
   {
@@ -19123,8 +19123,8 @@
     "Is the river really long, Dad?",
     "How long is it?"
    ],
-   "a": "It runs about 60 miles through this canyon, past Dunsmuir and Castella, before reaching Shasta Lake near Lakehead.",
-   "quote": "then runs about 60 miles through this canyon, past Dunsmuir and Castella, to Shasta Lake near Lakehead.",
+   "a": "It runs about 40 miles through this canyon, past Dunsmuir and Castella, before reaching Shasta Lake near Lakehead.",
+   "quote": "then runs about 40 miles through this canyon, past Dunsmuir and Castella, to Shasta Lake near Lakehead.",
    "kind": "size"
   },
   {
@@ -19647,8 +19647,8 @@
     "Who is Dunsmuir, was he a real person?",
     "Who's the name from?"
    ],
-   "a": "It's named for Alexander Dunsmuir, son of a British Columbia coal baron. In 1888 he offered the town a fountain if it would take his name.",
-   "quote": "In 1888, Alexander Dunsmuir, son of a British Columbia coal baron, offered the town a fountain if it would take his name.",
+   "a": "It's named for Alexander Dunsmuir, son of a British Columbia coal baron. In 1886 he offered the town a fountain if it would take his name.",
+   "quote": "In 1886, Alexander Dunsmuir, son of a British Columbia coal baron, offered the town a fountain if it would take his name.",
    "kind": "name"
   },
   {
@@ -20011,8 +20011,8 @@
     "Why couldn't they get the logs out?",
     "What went wrong with the first mill?"
    ],
-   "a": "The first mill, built in 1892, failed because hauling lumber over the hills by oxen was too hard. The McCloud River Railroad, founded in 1895, solved that problem.",
-   "quote": "The first mill here, built in 1892, failed because hauling lumber over the hills by oxen was too hard. The McCloud River Railroad, founded in 1895, solved that problem.",
+   "a": "The first mill, built in 1892, failed because hauling lumber over the hills by oxen was too hard. The McCloud River Railroad, founded in 1897, solved that problem.",
+   "quote": "The first mill here, built in 1892, failed because hauling lumber over the hills by oxen was too hard. The McCloud River Railroad, founded in 1897, solved that problem.",
    "kind": "history"
   },
   {
@@ -20125,8 +20125,8 @@
     "Did any famous person come from here, mom?",
     "Famous people?"
    ],
-   "a": "Anita Loos, the writer behind Gentlemen Prefer Blondes, was born here in 1888, when the town was called Sisson.",
-   "quote": "Anita Loos, the writer behind Gentlemen Prefer Blondes, was born in Sisson in 1888.",
+   "a": "Anita Loos, the writer behind Gentlemen Prefer Blondes, was born here in 1889, when the town was called Sisson.",
+   "quote": "Anita Loos, the writer behind Gentlemen Prefer Blondes, was born in Sisson in 1889.",
    "kind": "famous"
   },
   {
@@ -22291,8 +22291,8 @@
     "When do the birds fly away?",
     "Do the swallows go?"
    ],
-   "a": "Tradition says the swallows leave around October 23. That is the old feast day of Saint John of Capistrano.",
-   "quote": "Tradition says the swallows leave around October 23, the old feast day of Saint John of Capistrano.",
+   "a": "Tradition says the swallows leave around October 23. That is the feast day of Saint John of Capistrano.",
+   "quote": "Tradition says the swallows leave around October 23, the feast day of Saint John of Capistrano.",
    "kind": "nature"
   },
   {

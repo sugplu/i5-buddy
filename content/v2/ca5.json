@@ -722,7 +722,7 @@
    "name": "Tomato country",
    "cat": "farm",
    "visible": false,
-   "text": "The Morning Star Company, which opened its first tomato factory in Los Banos in 1990 and another at Santa Nella in 2002, was the world's leading tomato processor as of 2023. It handles about 5 million tons of tomatoes a year, roughly 40 percent of California's processing tomato crop, for products like tomato paste and diced tomatoes.",
+   "text": "The Morning Star Company, which opened its first tomato factory in Los Banos in 1990 and another at Santa Nella in 2002, was the world's leading tomato processor as of 2023. It handles about 5 million tons of tomatoes a year, roughly 30 percent of California's processing tomato crop, for products like tomato paste and diced tomatoes.",
    "more": "Chris Rufer started Morning Star in 1970 as an owner-operator trucker, hauling tomatoes from fields to canneries. The company is known for having no bosses: workers define their own job duties, and pay is based on reviews from coworkers. Its factories can handle more than 3,000 tons of tomatoes an hour, and at harvest time more than 2,500 seasonal workers join about 550 year-round employees. As of 2023 it supplied about a tenth of the world's ingredient tomato products.",
    "spot": null,
    "months": null,
@@ -730,16 +730,16 @@
    "src": "https://en.wikipedia.org/wiki/The_Morning_Star_Company",
    "src2": "https://en.wikipedia.org/wiki/The_Morning_Star_Company",
    "name_es": "Tierra de tomates",
-   "text_es": "The Morning Star Company, que abrió su primera fábrica de tomate en Los Banos en 1990 y otra en Santa Nella en 2002, era en 2023 la principal procesadora de tomate del mundo. Procesa unos 5 millones de toneladas de tomates al año, aproximadamente el 40 por ciento de la cosecha de tomate para procesar de California, para productos como pasta de tomate y tomate en cubitos.",
+   "text_es": "The Morning Star Company, que abrió su primera fábrica de tomate en Los Banos en 1990 y otra en Santa Nella en 2002, era en 2023 la principal procesadora de tomate del mundo. Procesa unos 5 millones de toneladas de tomates al año, aproximadamente el 30 por ciento de la cosecha de tomate para procesar de California, para productos como pasta de tomate y tomate en cubitos.",
    "more_es": "Chris Rufer fundó Morning Star en 1970 como camionero independiente, llevando tomates de los campos a las enlatadoras. La empresa es conocida por no tener jefes: los trabajadores definen sus propias tareas, y el pago se basa en las evaluaciones de sus compañeros. Sus fábricas pueden procesar más de 3,000 toneladas de tomates por hora, y en la cosecha más de 2,500 trabajadores de temporada se suman a unos 550 empleados de todo el año. En 2023 suministraba cerca de una décima parte de los productos de tomate como ingrediente del mundo.",
    "es_src": {
     "name": "d9efd9dbf2",
-    "text": "7381b9bb44",
+    "text": "6724606819",
     "more": "3a518e9868"
    },
    "kids": "The Morning Star Company makes tomatoes into foods like tomato paste. It opened a tomato factory in Los Banos in 1990 and another at Santa Nella in 2002. It handles about 5 million tons of tomatoes a year. What is your favorite food made with tomatoes?",
    "kids_es": "The Morning Star Company convierte tomates en productos como pasta de tomate. Abrió una fábrica de tomate en Los Banos en 1990 y otra en Santa Nella en 2002. Procesa unos 5 millones de toneladas de tomates al año. ¿Cuál es su comida favorita hecha con tomate?",
-   "kids_src": "7381b9bb44"
+   "kids_src": "6724606819"
   },
   {
    "state": "CA",
@@ -1781,7 +1781,7 @@
     "About 200 pounds"
    ],
    "answer": 2,
-   "why": "The fish, caught on August 5, 2008, was 52 and a half inches long and weighed 70.6 pounds.",
+   "why": "The fish, caught on August 5, 2008, was 52 and a half inches long and weighed 70.6 pounds. The official state record is still a 67.5-pound fish caught in the same water in 1992.",
    "src": "https://en.wikipedia.org/wiki/O%27Neill_Forebay",
    "q_es": "La lobina rayada más grande jamás pescada en California salió de O'Neill Forebay en 2008. ¿Más o menos cuánto pesaba?",
    "choices_es": [
@@ -1790,11 +1790,11 @@
     "Unas 70 libras",
     "Unas 200 libras"
    ],
-   "why_es": "El pez, pescado el 5 de agosto de 2008, medía 52 pulgadas y media y pesaba 70.6 libras.",
+   "why_es": "El pez, pescado el 5 de agosto de 2008, medía 52 pulgadas y media y pesaba 70.6 libras. El récord oficial del estado sigue siendo un pez de 67.5 libras pescado en las mismas aguas en 1992.",
    "es_src": {
     "q": "e180ab1e4b",
     "choices": "b98e108e59",
-    "why": "6957c89e76"
+    "why": "8b6a96bd6a"
    }
   },
   {
@@ -1916,7 +1916,7 @@
     "About 50 million"
    ],
    "answer": 2,
-   "why": "Over a million hives, nearly half of all the hives in the country, come for the bloom.",
+   "why": "About two million hives, well over half of all the hives in the country, come for the bloom.",
    "src": "https://en.wikipedia.org/wiki/Almond",
    "q_es": "¿Más o menos cuántas colmenas se traen en camión a los huertos de almendros de California cada febrero?",
    "choices_es": [
@@ -1925,11 +1925,11 @@
     "Más de un millón",
     "Unos 50 millones"
    ],
-   "why_es": "Más de un millón de colmenas, casi la mitad de todas las colmenas del país, llegan para la floración.",
+   "why_es": "Unos dos millones de colmenas, bastante más de la mitad de todas las colmenas del país, llegan para la floración.",
    "es_src": {
     "q": "d3b0804126",
     "choices": "89094aade5",
-    "why": "8b36c97796"
+    "why": "7f34612219"
    }
   },
   {

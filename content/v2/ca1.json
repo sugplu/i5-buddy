@@ -9,7 +9,7 @@
    "name": "San Ysidro Port of Entry",
    "cat": "hist",
    "visible": true,
-   "text": "Interstate 5 begins at the Mexican border, at the San Ysidro Port of Entry, which federal officials call the busiest land port in the Western Hemisphere. On a typical day about 70,000 vehicles and 20,000 people on foot enter the United States here from Tijuana, with cars lining up across 34 lanes.",
+   "text": "Interstate 5 begins at the Mexican border, at the San Ysidro Port of Entry, which federal officials call the busiest land port in the Western Hemisphere. On a typical day about 70,000 people in vehicles and 20,000 people on foot enter the United States here from Tijuana, with cars lining up across 34 lanes.",
    "more": "There has been a border inspection station in San Ysidro since the early 1900s, and a Mission Revival customs house from the early 1930s still stands and holds offices. The main port was built in 1973, and a $741 million rebuild that took nearly ten years was finished in 2019. Trucks have crossed at the Otay Mesa port since 1983. The lanes into Mexico now pass through a Mexican gateway called El Chaparral, which roughly tripled them to 22. Waits to enter the United States can still stretch to several hours.",
    "spot": null,
    "months": null,
@@ -17,16 +17,16 @@
    "src": "https://gsa.gov/node/131154",
    "src2": "https://en.wikipedia.org/wiki/San_Ysidro_Port_of_Entry",
    "name_es": "Puerto de entrada de San Ysidro",
-   "text_es": "La Interestatal 5 comienza en la frontera con México, en el puerto de entrada de San Ysidro, que las autoridades federales llaman el puerto terrestre más transitado del hemisferio occidental. En un día típico, unos 70,000 vehículos y 20,000 personas a pie entran aquí a Estados Unidos desde Tijuana, con autos formados a lo largo de 34 carriles.",
+   "text_es": "La Interestatal 5 comienza en la frontera con México, en el puerto de entrada de San Ysidro, que las autoridades federales llaman el puerto terrestre más transitado del hemisferio occidental. En un día típico, unas 70,000 personas en vehículos y 20,000 a pie entran aquí a Estados Unidos desde Tijuana, con autos formados a lo largo de 34 carriles.",
    "more_es": "Ha habido una estación de inspección fronteriza en San Ysidro desde principios del siglo XX, y una aduana de estilo Mission Revival de principios de los años treinta sigue en pie y alberga oficinas. El puerto principal se construyó en 1973, y una reconstrucción de $741 millones que tomó casi diez años se terminó en 2019. Los camiones cruzan por el puerto de Otay Mesa desde 1983. Los carriles hacia México ahora pasan por una garita mexicana llamada El Chaparral, que aproximadamente los triplicó a 22. La espera para entrar a Estados Unidos todavía puede alargarse a varias horas.",
    "es_src": {
     "name": "139ce858a6",
-    "text": "7dd809c252",
+    "text": "6813b5e9fb",
     "more": "94c72caacd"
    },
-   "kids": "This freeway begins right at the border with Mexico, at San Ysidro. On a normal day, about 70,000 cars and 20,000 people walking come into the United States here from Tijuana. Cars line up across 34 lanes. What do you think it would be like to wait in one of those 34 lanes?",
-   "kids_es": "Esta autopista comienza en la frontera con México, en San Ysidro. En un día típico, unos 70,000 vehículos y 20,000 personas a pie entran aquí a Estados Unidos desde Tijuana. Los autos se forman a lo largo de 34 carriles. ¿Cómo creen que sería esperar en uno de esos 34 carriles?",
-   "kids_src": "7dd809c252"
+   "kids": "This freeway begins right at the border with Mexico, at San Ysidro. On a normal day, about 70,000 people in cars and 20,000 people walking come into the United States here from Tijuana. Cars line up across 34 lanes. What do you think it would be like to wait in one of those 34 lanes?",
+   "kids_es": "Esta autopista comienza en la frontera con México, en San Ysidro. En un día típico, unas 70,000 personas en vehículos y 20,000 a pie entran aquí a Estados Unidos desde Tijuana. Los autos se forman a lo largo de 34 carriles. ¿Cómo creen que sería esperar en uno de esos 34 carriles?",
+   "kids_src": "6813b5e9fb"
   },
   {
    "state": "CA",
@@ -627,7 +627,7 @@
    "cat": "nature",
    "visible": true,
    "text": "The freeway crosses Batiquitos Lagoon, 610 acres of tidal wetland where San Marcos Creek meets the sea. Its name comes from batequi, a northwestern Mexican word for a watering hole dug in a streambed, borrowed from the Yaqui language. People have lived around this lagoon for more than 9,000 years.",
-   "more": "After homesteaders arrived in the 1870s, a century of roads and building projects blocked the tides. The lagoon silted up and turned mostly fresh, and only five kinds of fish were left. A restoration that began in 1997 reopened it to the sea, and the lagoon has filled back up with life: more than 65 kinds of fish have since been found. Lagoons like this are nurseries for many ocean fish. A 1.75-mile nature trail follows the north shore, and it is friendly to strollers and wheelchairs.",
+   "more": "After homesteaders arrived in the 1870s, a century of roads and building projects blocked the tides. The lagoon silted up and turned mostly fresh, and only five kinds of fish were left. A restoration finished in 1997 reopened it to the sea, and the lagoon has filled back up with life: more than 65 kinds of fish have since been found. Lagoons like this are nurseries for many ocean fish. A 1.75-mile nature trail follows the north shore, and it is friendly to strollers and wheelchairs.",
    "spot": "Look for the long lagoon stretching from the freeway toward the ocean.",
    "months": null,
    "wiki": "Batiquitos Lagoon",
@@ -635,12 +635,12 @@
    "src2": null,
    "name_es": "Batiquitos Lagoon",
    "text_es": "La autopista cruza Batiquitos Lagoon, 610 acres de humedal de marea donde San Marcos Creek se encuentra con el mar. Su nombre viene de batequi, una palabra del noroeste de México para un pozo de agua cavado en el cauce de un arroyo, tomada de la lengua yaqui. La gente ha vivido alrededor de esta laguna por más de 9,000 años.",
-   "more_es": "Después de que llegaron los colonos en la década de 1870, un siglo de caminos y obras de construcción bloqueó las mareas. La laguna se llenó de sedimento y se volvió casi toda de agua dulce, y solo quedaron cinco tipos de peces. Una restauración que comenzó en 1997 la volvió a abrir al mar, y la laguna se ha vuelto a llenar de vida: desde entonces se han encontrado más de 65 tipos de peces. Lagunas como esta son criaderos para muchos peces del océano. Un sendero natural de 1.75 millas sigue la orilla norte, y es accesible para carriolas y sillas de ruedas.",
+   "more_es": "Después de que llegaron los colonos en la década de 1870, un siglo de caminos y obras de construcción bloqueó las mareas. La laguna se llenó de sedimento y se volvió casi toda de agua dulce, y solo quedaron cinco tipos de peces. Una restauración terminada en 1997 la volvió a abrir al mar, y la laguna se ha vuelto a llenar de vida: desde entonces se han encontrado más de 65 tipos de peces. Lagunas como esta son criaderos para muchos peces del océano. Un sendero natural de 1.75 millas sigue la orilla norte, y es accesible para carriolas y sillas de ruedas.",
    "spot_es": "Busque la larga laguna que se extiende desde la autopista hacia el océano.",
    "es_src": {
     "name": "d4044b48fe",
     "text": "31b733a4d1",
-    "more": "c2fae66302",
+    "more": "01f40a1629",
     "spot": "570816b74b"
    },
    "kids": "The freeway crosses Batiquitos Lagoon, where San Marcos Creek meets the sea. Its name comes from a word for a watering hole dug in a streambed. People have lived around this lagoon for more than 9,000 years. Look for the long lagoon stretching from the freeway toward the ocean.",
@@ -656,7 +656,7 @@
    "cat": "farm",
    "visible": true,
    "text": "In spring, the hillside east of the freeway turns bright with flowers. These are The Flower Fields, 55 acres of Giant Tecolote ranunculus, which bloom for six to eight weeks from early March into early May. The farm sits on a slope overlooking the Pacific and is open to visitors from March 1 until about Mother's Day.",
-   "more": "Horticulturist Luther Gage brought ranunculus to the area in the 1920s, and decades later grower Edwin Frazee moved his ranunculus business to these coastal hillsides. Today the Ecke family of poinsettia fame owns the land, Mellano and Company grows the flowers, and the main crop is ranunculus bulbs. In 2012 the color mix of the flowers changed for the first time since 1997, and in 2015 the fields gained official protection from development. Nearby, Legoland California opened on March 20, 1999, the first Legoland park outside Europe.",
+   "more": "Horticulturist Luther Gage brought ranunculus to the area in the 1920s, and decades later grower Edwin Frazee moved his ranunculus business to these coastal hillsides. Today the Ecke family of poinsettia fame owns the land, Mellano and Company grows the flowers, and the main crop is ranunculus bulbs. Carlsbad voters gave the fields official protection from development in 2006, and in 2012 the color mix of the flowers changed for the first time since 1997. Nearby, Legoland California opened on March 20, 1999, the first Legoland park outside Europe.",
    "spot": "Look for a hillside covered in bright flowers in spring.",
    "months": [
     3,
@@ -668,12 +668,12 @@
    "src2": "https://www.theflowerfields.com/about-us/",
    "name_es": "The Flower Fields",
    "text_es": "En primavera, la ladera al este de la autopista se llena de flores de colores brillantes. Estos son The Flower Fields, 55 acres de ranúnculos Giant Tecolote, que florecen de seis a ocho semanas, desde principios de marzo hasta principios de mayo. La granja está en una ladera con vista al Pacífico y abre a los visitantes desde el 1 de marzo hasta aproximadamente el Día de las Madres.",
-   "more_es": "El horticultor Luther Gage trajo los ranúnculos a la zona en la década de 1920, y décadas después el cultivador Edwin Frazee trasladó su negocio de ranúnculos a estas laderas de la costa. Hoy la familia Ecke, famosa por las nochebuenas, es dueña del terreno, Mellano and Company cultiva las flores, y el cultivo principal son los bulbos de ranúnculo. En 2012 la mezcla de colores de las flores cambió por primera vez desde 1997, y en 2015 los campos obtuvieron protección oficial contra el desarrollo urbano. Cerca de aquí, Legoland California abrió el 20 de marzo de 1999, el primer parque Legoland fuera de Europa.",
+   "more_es": "El horticultor Luther Gage trajo los ranúnculos a la zona en la década de 1920, y décadas después el cultivador Edwin Frazee trasladó su negocio de ranúnculos a estas laderas de la costa. Hoy la familia Ecke, famosa por las nochebuenas, es dueña del terreno, Mellano and Company cultiva las flores, y el cultivo principal son los bulbos de ranúnculo. Los votantes de Carlsbad dieron a los campos protección oficial contra el desarrollo urbano en 2006, y en 2012 la mezcla de colores de las flores cambió por primera vez desde 1997. Cerca de aquí, Legoland California abrió el 20 de marzo de 1999, el primer parque Legoland fuera de Europa.",
    "spot_es": "Busque una ladera cubierta de flores brillantes en primavera.",
    "es_src": {
     "name": "0b16421cac",
     "text": "9108b6fb3d",
-    "more": "daf72216d2",
+    "more": "0a75452c7a",
     "spot": "b52424ad62"
    },
    "kids": "In spring, the hillside east of the freeway turns bright with flowers. These are The Flower Fields, 55 acres of flowers called ranunculus. They bloom for six to eight weeks, from early March into early May. Look for a hillside covered in bright flowers in spring.",
@@ -723,26 +723,26 @@
    "name": "Agua Hedionda and the desal plant",
    "cat": "nature",
    "visible": true,
-   "text": "The freeway crosses Agua Hedionda Lagoon, Spanish for fetid water. Beside it, near the beach, the Claude Bud Lewis Carlsbad Desalination Plant opened in 2015 as the largest in the Western Hemisphere. It draws in about 100 million gallons of seawater a day and pushes it through reverse osmosis filters, turning half into drinking water, about 7 percent of what the San Diego region uses.",
-   "more": "Before 1954 the lagoon was cut off from the ocean, a stinking pool at low tide. That year the new Encina Power Station opened it to the tides to cool its machinery, and dredging has kept it open since. The power plant, with its 400-foot smokestack, shut down in 2018 and was torn down between 2020 and 2022. The desalination plant took nearly 14 years to permit, design and build, cost about $1 billion with its pipelines, and survived five lawsuits from groups worried about energy use, brine and fish. It is named for Bud Lewis, Carlsbad's mayor for almost 25 years. Its extra-salty leftover water is diluted before it returns to the sea. The lagoon is critical habitat for the tidewater goby.",
+   "text": "The freeway crosses Agua Hedionda Lagoon, Spanish for fetid water. Beside it, near the beach, the Claude Bud Lewis Carlsbad Desalination Plant opened in 2015 as the largest in the Western Hemisphere. It draws in about 100 million gallons of seawater a day and pushes it through reverse osmosis filters, turning half into drinking water, about 10 percent of what the San Diego region uses.",
+   "more": "Before 1954 the lagoon was cut off from the ocean, a stinking pool at low tide. That year the new Encina Power Station opened it to the tides to cool its machinery, and dredging has kept it open since. The power plant, with its 400-foot smokestack, shut down in 2018 and was torn down between 2020 and 2022. The desalination plant took nearly 14 years to permit, design and build, cost about $1 billion with its pipelines, and survived 14 legal challenges from groups worried about energy use, brine and fish. It is named for Bud Lewis, Carlsbad's mayor for almost 25 years. Its extra-salty leftover water is diluted before it returns to the sea. The lagoon is critical habitat for the tidewater goby.",
    "spot": "Look for boats and paddleboards on the lagoon.",
    "months": null,
    "wiki": "Claude \"Bud\" Lewis Carlsbad Desalination Plant",
    "src": "https://en.wikipedia.org/wiki/Claude_%22Bud%22_Lewis_Carlsbad_Desalination_Plant",
    "src2": "https://en.wikipedia.org/wiki/Encina_Power_Station",
    "name_es": "Agua Hedionda y la planta desalinizadora",
-   "text_es": "La autopista cruza Agua Hedionda Lagoon, cuyo nombre en español habla de agua fétida. A un lado, cerca de la playa, la Claude Bud Lewis Carlsbad Desalination Plant abrió en 2015 como la más grande del hemisferio occidental. Toma unos 100 millones de galones de agua de mar al día y la pasa por filtros de ósmosis inversa, convirtiendo la mitad en agua potable, cerca del 7 por ciento de lo que usa la región de San Diego.",
-   "more_es": "Antes de 1954, la laguna estaba aislada del océano, y con la marea baja era un charco apestoso. Ese año, la nueva Encina Power Station la abrió a las mareas para enfriar su maquinaria, y el dragado la ha mantenido abierta desde entonces. La planta eléctrica, con su chimenea de 400 pies, cerró en 2018 y fue demolida entre 2020 y 2022. La planta desalinizadora tardó casi 14 años en obtener permisos, diseñarse y construirse, costó cerca de $1,000 millones con sus tuberías, y superó cinco demandas de grupos preocupados por el uso de energía, la salmuera y los peces. Lleva el nombre de Bud Lewis, alcalde de Carlsbad por casi 25 años. El agua sobrante, extra salada, se diluye antes de regresar al mar. La laguna es un hábitat crítico para el gobio de marea, el tidewater goby.",
+   "text_es": "La autopista cruza Agua Hedionda Lagoon, cuyo nombre en español habla de agua fétida. A un lado, cerca de la playa, la Claude Bud Lewis Carlsbad Desalination Plant abrió en 2015 como la más grande del hemisferio occidental. Toma unos 100 millones de galones de agua de mar al día y la pasa por filtros de ósmosis inversa, convirtiendo la mitad en agua potable, cerca del 10 por ciento de lo que usa la región de San Diego.",
+   "more_es": "Antes de 1954, la laguna estaba aislada del océano, y con la marea baja era un charco apestoso. Ese año, la nueva Encina Power Station la abrió a las mareas para enfriar su maquinaria, y el dragado la ha mantenido abierta desde entonces. La planta eléctrica, con su chimenea de 400 pies, cerró en 2018 y fue demolida entre 2020 y 2022. La planta desalinizadora tardó casi 14 años en obtener permisos, diseñarse y construirse, costó cerca de $1,000 millones con sus tuberías, y superó 14 impugnaciones legales de grupos preocupados por el uso de energía, la salmuera y los peces. Lleva el nombre de Bud Lewis, alcalde de Carlsbad por casi 25 años. El agua sobrante, extra salada, se diluye antes de regresar al mar. La laguna es un hábitat crítico para el gobio de marea, el tidewater goby.",
    "spot_es": "Busque lanchas y tablas de remo en la laguna.",
    "es_src": {
     "name": "03baecfbaa",
-    "text": "dbc8db7f13",
-    "more": "e6b9c5f4cd",
+    "text": "110e1d2f02",
+    "more": "0c466b39b8",
     "spot": "7686a16315"
    },
    "kids": "The freeway crosses Agua Hedionda Lagoon. Nearby is a big plant that turns ocean water into drinking water. It opened in 2015. It takes in about 100 million gallons of seawater a day and cleans it with special filters. Look for boats and paddleboards on the lagoon.",
    "kids_es": "La autopista cruza Agua Hedionda Lagoon. Cerca hay una gran planta que convierte agua de mar en agua para beber. Abrió en 2015. Toma unos 100 millones de galones de agua de mar al día y la limpia con filtros especiales. Busquen lanchas y tablas de remo en la laguna.",
-   "kids_src": "dbc8db7f13"
+   "kids_src": "110e1d2f02"
   },
   {
    "state": "CA",

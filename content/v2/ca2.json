@@ -9,7 +9,7 @@
    "name": "San Onofre nuclear plant",
    "cat": "odd",
    "visible": true,
-   "text": "The San Onofre nuclear power plant, on the beach here, was long known for its two giant round domes, the containment buildings around its reactors. Its last two reactors were shut down in January 2012, after early wear turned up on more than 3,000 tubes in new steam generators, and in 2013 Southern California Edison retired the plant for good. Crews are taking it apart, and removal of the domes was set to begin in 2027, so they may be partly or entirely gone.",
+   "text": "The San Onofre nuclear power plant, on the beach here, was long known for its two giant round domes, the containment buildings around its reactors. Its last two reactors were shut down in January 2012, after early wear turned up on more than 3,000 tubes in new steam generators, and in 2013 Southern California Edison retired the plant for good. Crews are taking it apart, and removal of the domes was set to begin in 2026 and finish by late 2027, so they may be partly or entirely gone.",
    "more": "The first reactor here ran from 1968 to 1992, and two larger ones started up in 1983 and 1984. Until 2012 the plant supplied about a fifth of the power for large parts of Southern California. It sits inside the Marine Corps' Camp Pendleton, and it was guarded by a 25-foot wall against tsunamis. By late 2026, 54 of the site's 66 structures had been demolished, and more than 750 million pounds of crushed concrete, steel and debris had left in 3,219 railcars. The used nuclear fuel stays here, sealed in 123 steel canisters inside concrete, until the federal government takes it away, a duty Edison calls decades overdue.",
    "spot": "Look for two giant round domes by the ocean. Are they still standing?",
    "months": null,
@@ -17,18 +17,18 @@
    "src": "https://en.wikipedia.org/wiki/San_Onofre_Nuclear_Generating_Station",
    "src2": "https://www.songscommunity.com/news/releases/latest-demolition-progress-key-topic-at-songs-community-engagement-panel-meeting",
    "name_es": "La planta nuclear de San Onofre",
-   "text_es": "La planta de energía nuclear de San Onofre, aquí en la playa, fue conocida por mucho tiempo por sus dos enormes domos redondos, los edificios de contención que rodean sus reactores. Sus dos últimos reactores se apagaron en enero de 2012, después de que apareció un desgaste prematuro en más de 3,000 tubos de unos generadores de vapor nuevos, y en 2013 Southern California Edison retiró la planta para siempre. Hay cuadrillas desmantelándola, y estaba previsto que el retiro de los domos comenzara en 2027, así que puede que ya no estén, en parte o por completo.",
+   "text_es": "La planta de energía nuclear de San Onofre, aquí en la playa, fue conocida por mucho tiempo por sus dos enormes domos redondos, los edificios de contención que rodean sus reactores. Sus dos últimos reactores se apagaron en enero de 2012, después de que apareció un desgaste prematuro en más de 3,000 tubos de unos generadores de vapor nuevos, y en 2013 Southern California Edison retiró la planta para siempre. Hay cuadrillas desmantelándola, y estaba previsto que el retiro de los domos comenzara en 2026 y terminara a finales de 2027, así que puede que ya no estén, en parte o por completo.",
    "more_es": "El primer reactor de aquí funcionó de 1968 a 1992, y dos más grandes arrancaron en 1983 y 1984. Hasta 2012, la planta suministraba aproximadamente una quinta parte de la electricidad de grandes zonas del sur de California. Está dentro de Camp Pendleton, de la Infantería de Marina, y la protegía un muro de 25 pies contra tsunamis. Para finales de 2026, se habían demolido 54 de las 66 estructuras del sitio, y más de 750 millones de libras de concreto triturado, acero y escombros habían salido en 3,219 vagones de tren. El combustible nuclear usado se queda aquí, sellado en 123 contenedores de acero dentro de concreto, hasta que el gobierno federal se lo lleve, una obligación que según Edison lleva décadas de retraso.",
    "spot_es": "Busque dos enormes domos redondos junto al mar. ¿Siguen en pie?",
    "es_src": {
     "name": "270c2938f0",
-    "text": "7d47dc937b",
+    "text": "32dc988ae2",
     "more": "6bcbff8261",
     "spot": "e50109937f"
    },
    "kids": "On the beach here is the San Onofre power plant. It was known for its two giant round domes. The plant stopped making power long ago. Now crews are taking it apart, so the domes may be partly or all gone. Look for two giant round domes by the ocean. Are they still standing?",
    "kids_es": "Aquí en la playa está la planta de energía de San Onofre. Por mucho tiempo fue conocida por sus dos enormes domos redondos. La planta dejó de funcionar hace tiempo. Ahora hay cuadrillas desarmándola, así que puede que los domos ya no estén, en parte o por completo. Busquen dos enormes domos redondos junto al mar. ¿Siguen en pie?",
-   "kids_src": "7d47dc937b"
+   "kids_src": "32dc988ae2"
   },
   {
    "state": "CA",
@@ -258,7 +258,7 @@
    "name": "Rancho Mission Viejo",
    "cat": "farm",
    "visible": false,
-   "text": "East of San Juan Capistrano, between Ladera Ranch and San Clemente, lies Rancho Mission Viejo, the old mission ranch, still about 23,000 acres. Irish immigrants Richard O'Neill and James Flood bought it after its owner died in 1882, and under O'Neill it became Orange County's largest wheat producer. His descendants still run it as a working ranch, with cattle, orchards and a nature reserve.",
+   "text": "East of San Juan Capistrano, between Ladera Ranch and San Clemente, lies Rancho Mission Viejo, the old mission ranch, still about 23,000 acres. Irish-born Richard O'Neill and his partner James Flood bought it after its owner died in 1882, and under O'Neill it became Orange County's largest wheat producer. His descendants still run it as a working ranch, with cattle, orchards and a nature reserve.",
    "more": "Before the ranch, this land held the Acjachemen village of Piwiva. Don Juan Forster, brother-in-law of Governor Pío Pico, put the ranch together in the 1840s and at one point held about 200,000 acres, making him one of the largest landowners in the state. In the early 1940s the San Diego County part, 123,620 acres, went to the military to expand Camp Pendleton. In 1963 the family and its partners started the Mission Viejo Company and built the 11,000-acre planned community of Mission Viejo on ranch land. A 2004 plan set aside a reserve of nearly 17,000 acres while new villages went up on the rest. The ranch's orange groves have given way to lemons and avocados, and more than 9,000 avocado trees and 63,000 lemon trees are harvested year-round.",
    "spot": null,
    "months": null,
@@ -266,16 +266,16 @@
    "src": "https://en.wikipedia.org/wiki/Rancho_Mission_Viejo,_California",
    "src2": "https://www.ranchomissionviejo.com/land/historic-cattle-ranch",
    "name_es": "Rancho Mission Viejo",
-   "text_es": "Al este de San Juan Capistrano, entre Ladera Ranch y San Clemente, está Rancho Mission Viejo, el antiguo rancho de la misión, que todavía tiene unos 23,000 acres. Los inmigrantes irlandeses Richard O'Neill y James Flood lo compraron después de que su dueño murió en 1882, y bajo O'Neill se convirtió en el mayor productor de trigo del condado de Orange. Sus descendientes todavía lo manejan como un rancho en funcionamiento, con ganado, huertos y una reserva natural.",
+   "text_es": "Al este de San Juan Capistrano, entre Ladera Ranch y San Clemente, está Rancho Mission Viejo, el antiguo rancho de la misión, que todavía tiene unos 23,000 acres. Richard O'Neill, nacido en Irlanda, y su socio James Flood lo compraron después de que su dueño murió en 1882, y bajo O'Neill se convirtió en el mayor productor de trigo del condado de Orange. Sus descendientes todavía lo manejan como un rancho en funcionamiento, con ganado, huertos y una reserva natural.",
    "more_es": "Antes del rancho, en estas tierras estaba la aldea acjachemen de Piwiva. Don Juan Forster, cuñado del gobernador Pío Pico, formó el rancho en la década de 1840 y en algún momento llegó a tener unos 200,000 acres, lo que lo hizo uno de los mayores terratenientes del estado. A principios de la década de 1940, la parte del condado de San Diego, de 123,620 acres, pasó a manos del ejército para ampliar Camp Pendleton. En 1963 la familia y sus socios fundaron la Mission Viejo Company y construyeron en tierras del rancho la comunidad planificada de Mission Viejo, de 11,000 acres. Un plan de 2004 apartó una reserva de casi 17,000 acres, mientras en el resto se construían nuevas comunidades. Los naranjales del rancho dieron paso a limones y aguacates, y se cosechan todo el año más de 9,000 aguacates y 63,000 limoneros.",
    "es_src": {
     "name": "b4fbd8d76f",
-    "text": "f2bfa91d3f",
+    "text": "495a4d430a",
     "more": "e6f0e5c7cf"
    },
    "kids": "East of San Juan Capistrano lies Rancho Mission Viejo, an old ranch of about 23,000 acres. Long ago, Richard O'Neill and James Flood bought it. Under O'Neill, it grew more wheat than any other place in Orange County. Today the family of Richard O'Neill still runs it, with cattle, orchards and a nature reserve. Would you rather take care of cattle or pick fruit in an orchard?",
    "kids_es": "Al este de San Juan Capistrano está Rancho Mission Viejo, un antiguo rancho de unos 23,000 acres. Hace mucho tiempo lo compraron Richard O'Neill y James Flood. Con O'Neill llegó a producir más trigo que nadie en el condado de Orange. Hoy sus descendientes todavía lo manejan, con ganado, huertos y una reserva natural. ¿Ustedes preferirían cuidar ganado o recoger fruta en un huerto?",
-   "kids_src": "f2bfa91d3f"
+   "kids_src": "495a4d430a"
   },
   {
    "state": "CA",
@@ -756,7 +756,7 @@
    "name": "Downey, Apollo and McDonald's",
    "cat": "hist",
    "visible": false,
-   "text": "Downey, southwest of the freeway, is named for John Gately Downey, the youngest governor California ever had. Its big aircraft plant, run by North American Aviation, built all of the Apollo command and service modules, nine of which carried astronauts to the Moon. Less than a mile down Lakewood Boulevard stands the oldest McDonald's, a walk-up stand from 1953 that still has its original golden arches, two tall arches of sheet metal.",
+   "text": "Downey, southwest of the freeway, is named for John Gately Downey, California's first governor born outside the United States. Its big aircraft plant, run by North American Aviation, built all of the Apollo command and service modules, nine of which carried astronauts to the Moon. Less than a mile down Lakewood Boulevard stands the oldest McDonald's, a walk-up stand from 1953 that still has its original golden arches, two tall arches of sheet metal.",
    "more": "By 1941 the plant, then run by Vultee, was building 15 percent of America's military planes, and Vultee was the first aircraft company to build planes on a powered assembly line. The Space Shuttle was conceived there too, and the plant closed in 1999 after 70 years. Part of the site is now the Columbia Memorial Space Center, with BP-12, the first Apollo capsule to fly, out front. The McDonald's was only the second restaurant franchised by Richard and Maurice McDonald, before Ray Kroc came along, so it never had to modernize. In 1959 it got a custom sign of Speedee, a hamburger-headed chef who was McDonald's mascot before Ronald McDonald. After the 1994 Northridge earthquake the company closed it and planned to tear it down, but the Downey City Council stopped the demolition, and it reopened in 1996.",
    "spot": null,
    "months": null,
@@ -764,16 +764,16 @@
    "src": "https://en.wikipedia.org/wiki/Downey,_California",
    "src2": "https://en.wikipedia.org/wiki/Oldest_McDonald%27s_restaurant",
    "name_es": "Downey, Apollo y McDonald's",
-   "text_es": "Downey, al suroeste de la autopista, lleva el nombre de John Gately Downey, el gobernador más joven que ha tenido California. Su gran planta de aviones, operada por North American Aviation, construyó todos los módulos de mando y servicio Apollo, nueve de los cuales llevaron astronautas a la Luna. A menos de una milla por Lakewood Boulevard está el McDonald's más antiguo, un puesto de servicio en ventanilla de 1953 que todavía conserva sus arcos dorados originales, dos arcos altos de lámina.",
+   "text_es": "Downey, al suroeste de la autopista, lleva el nombre de John Gately Downey, el primer gobernador de California nacido fuera de Estados Unidos. Su gran planta de aviones, operada por North American Aviation, construyó todos los módulos de mando y servicio Apollo, nueve de los cuales llevaron astronautas a la Luna. A menos de una milla por Lakewood Boulevard está el McDonald's más antiguo, un puesto de servicio en ventanilla de 1953 que todavía conserva sus arcos dorados originales, dos arcos altos de lámina.",
    "more_es": "Para 1941 la planta, entonces operada por Vultee, construía el 15 por ciento de los aviones militares de Estados Unidos, y Vultee fue la primera compañía aeronáutica en construir aviones en una línea de ensamblaje motorizada. Allí también se concibió el Transbordador Espacial, y la planta cerró en 1999 después de 70 años. Parte del sitio es hoy el Columbia Memorial Space Center, con BP-12, la primera cápsula Apollo que voló, al frente. Ese McDonald's fue apenas el segundo restaurante franquiciado por Richard y Maurice McDonald, antes de que llegara Ray Kroc, así que nunca tuvo que modernizarse. En 1959 recibió un letrero hecho a la medida de Speedee, un chef con cabeza de hamburguesa que fue la mascota de McDonald's antes de Ronald McDonald. Después del terremoto de Northridge de 1994, la compañía lo cerró y planeaba demolerlo, pero el Concejo Municipal de Downey detuvo la demolición, y reabrió en 1996.",
    "es_src": {
     "name": "e472dd00f4",
-    "text": "76ca4861ec",
+    "text": "71a49a684c",
     "more": "5a82112cdf"
    },
-   "kids": "Downey is southwest of the freeway. It is named for John Gately Downey, the youngest governor California ever had. A big plant here built all the Apollo command and service modules. Nine of them carried astronauts to the Moon! If you could ride to the Moon, what would you want to see first?",
-   "kids_es": "Downey está al suroeste de la autopista. Lleva el nombre de John Gately Downey, el gobernador más joven que ha tenido California. Una gran planta de aquí construyó todos los módulos de mando y servicio Apollo. ¡Nueve de ellos llevaron astronautas a la Luna! Si pudieran viajar a la Luna, ¿qué les gustaría ver primero?",
-   "kids_src": "76ca4861ec"
+   "kids": "Downey is southwest of the freeway. It is named for John Gately Downey, California's first governor born outside the United States. A big plant here built all the Apollo command and service modules. Nine of them carried astronauts to the Moon! If you could ride to the Moon, what would you want to see first?",
+   "kids_es": "Downey está al suroeste de la autopista. Lleva el nombre de John Gately Downey, el primer gobernador de California nacido fuera de Estados Unidos. Una gran planta de aquí construyó todos los módulos de mando y servicio Apollo. ¡Nueve de ellos llevaron astronautas a la Luna! Si pudieran viajar a la Luna, ¿qué les gustaría ver primero?",
+   "kids_src": "71a49a684c"
   },
   {
    "state": "CA",
@@ -979,18 +979,18 @@
    "text": "Between Dana Point and Mission Viejo the freeway runs inland through the valley of San Juan and Trabuco creeks, Acjachemen homeland, past the mission town of San Juan Capistrano, with the ranch lands of Rancho Mission Viejo to the east.",
    "seasons": {
     "winter": "Almost all of the area's roughly 12 inches of yearly rain falls between November and March.",
-    "fall": "Tradition says the swallows leave around October 23, the old feast day of Saint John of Capistrano."
+    "fall": "Tradition says the swallows leave around October 23, the feast day of Saint John of Capistrano."
    },
    "label_es": "Dana Point y el valle de Capistrano",
    "text_es": "Entre Dana Point y Mission Viejo, la autopista va tierra adentro por el valle de los arroyos San Juan y Trabuco, tierra ancestral de los acjachemen. Pasa por San Juan Capistrano, pueblo de la misión, con las tierras de rancho de Rancho Mission Viejo al este.",
    "seasons_es": {
     "winter": "Casi toda la lluvia anual de la zona, unas 12 pulgadas, cae entre noviembre y marzo.",
-    "fall": "Según la tradición, las golondrinas se van alrededor del 23 de octubre, la antigua fiesta de San Juan de Capistrano."
+    "fall": "Según la tradición, las golondrinas se van alrededor del 23 de octubre, la fiesta de San Juan de Capistrano."
    },
    "es_src": {
     "label": "6f0007b768",
     "text": "62dc77a3fc",
-    "seasons": "807481149c"
+    "seasons": "4ddb0bfef0"
    }
   },
   {
