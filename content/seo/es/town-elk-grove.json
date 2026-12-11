@@ -1,7 +1,7 @@
 {
  "title": "Elk Grove en la I-5: salida 506, gasolina, comida y hospedaje",
  "meta": "Elk Grove está en la salida 506 de la I-5 (Elk Grove Boulevard), con gasolina, comida y un hotel mapeados, y el refugio Stone Lakes cerca.",
- "intro": "Elk Grove está en la salida 506 de la I-5, donde Elk Grove Boulevard lleva hacia el este, al pueblo. El pueblo comenzó en 1850 como parada de diligencias entre Sacramento y el Bay Area, y aquí la autopista bordea el lado este del Stone Lakes National Wildlife Refuge. I-5 Buddy le va contando todo esto mientras usted maneja.",
+ "intro": "Elk Grove está en la salida 506 de la I-5, donde Elk Grove Boulevard lleva hacia el este, al pueblo. El pueblo comenzó en 1850 como parada de diligencias entre Sacramento y Stockton, y aquí la autopista bordea el lado este del Stone Lakes National Wildlife Refuge. I-5 Buddy le va contando todo esto mientras usted maneja.",
  "faq": [
   {
    "q": "¿En qué salida de la I-5 está Elk Grove?",
@@ -17,7 +17,7 @@
   },
   {
    "q": "¿Cuál es la historia de Elk Grove, California?",
-   "a": "Elk Grove comenzó en 1850 como parada de diligencias para los viajeros entre Sacramento y el Bay Area, cuando James Hall abrió el Elk Grove Hotel. Se dice que le puso ese nombre por unas astas de alce que encontró en los bosquecillos cercanos."
+   "a": "Elk Grove comenzó en 1850 como parada de diligencias para los viajeros entre Sacramento y Stockton, cuando James Hall abrió el Elk Grove Hotel. Se dice que le puso ese nombre por unas astas de alce que encontró en los bosquecillos cercanos."
   },
   {
    "q": "¿Qué refugio de vida silvestre está junto a la I-5 cerca de Elk Grove?",
@@ -25,8 +25,8 @@
   }
  ],
  "src": {
-  "packet": "c0740778f735",
-  "en": "290d7ca7e5d4",
+  "packet": "e6796d0d0116",
+  "en": "eb7d99b1614d",
   "draft": "p-town-elk-grove.2.json"
  },
  "status": "ok",
