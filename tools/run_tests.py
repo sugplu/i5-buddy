@@ -103,6 +103,8 @@ SUITE = [
     ("get site", "test-getapp.html?s=site", 40000, "500,900", True),
     # 3.1.3 app feel: swipe a sheet closed, tabs keep their place and slide by side, photo shimmer, haptics hook
     ("feel", "test-feel.html", 60000, "500,900", True),
+    # 3.1.11 Domi Buddy: the tags, the offline list, the kit before a tap, and when js/domi.js hides the button (driving)
+    ("domi buddy", "test-domi.html", 90000, "500,900", True),
     ("feedback", "test-feedback.html", 60000, "500,900", True),
     ("feedback light", "test-feedback.html?theme=light", 60000, "500,900", False),
     ("roadahead", "test-roadahead.html", 90000, "500,900", True),

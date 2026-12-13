@@ -325,6 +325,9 @@ body.glance .big-btn{min-height:96px;font-size:1.15rem}
 .caption .icon-btn{color:var(--bg);flex:none;min-width:44px;min-height:44px}
 body.captioned main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 body.captioned .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+/* Domi Buddy (3.1.11): while the round D button shows above the tab bar (js/domi.js), the page ends 64 px later, so the
+   last row of a tab can be scrolled out from under it. */
+body.domi-room main{padding-bottom:calc(152px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:no-preference){.caption{animation:capIn .18s ease-out}@keyframes capIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}}
 /* Help, Send feedback and the version in About; Rate in the iPhone app */
 .safety-fb{min-height:44px;padding:0 8px;font-weight:800;font-size:inherit;color:var(--link)}

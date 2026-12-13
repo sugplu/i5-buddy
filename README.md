@@ -13,6 +13,23 @@ settings stay on the phone. What does leave it (the ordinary requests to load th
 map pictures, the browser's own speech services, and feedback you choose to send) is listed in the privacy notice,
 [`privacy.html`](privacy.html) (https://i5.dominares.org/privacy.html).
 
+## 3.1.11: Domi Buddy
+
+A round green D button above the tab bar opens Domi, the Dominares AI, in a panel over the app (a full sheet on a phone).
+
+- **The kit.** `js/domi-buddy.js` and `css/domi-buddy.css` are the shared Domi Buddy kit, byte for byte (do not edit them
+  here; a change belongs in the kit). `index.html` loads them with `data-app="i5"` and `data-lift="1"` (above the tab
+  bar). The panel is a frame on `https://domi.dominares.org/buddy?app=i5`; nothing is asked of that address until the
+  button is tapped, the frame cannot read the app and the app cannot read the frame, and it gets no location, camera
+  or microphone. The page sends no Content-Security-Policy; if one is ever added it needs
+  `frame-src https://domi.dominares.org`.
+- **When it shows (`js/domi.js`).** Never while driving: with GPS or the demo drive on, the button is off the screen
+  and an open panel closes; it is back when the trip ends. It also steps aside for a sheet, Where to?, the caption
+  with Repeat and Stop, a toast, the Map tab and an open game, and it never shows in the iPhone app. While it shows,
+  `body.domi-room` gives the page 64 px more room at the bottom (`app.css`).
+- **Not done here:** `privacy.html` does not yet say that a tap on the button opens Domi's own page.
+- Test: `tools/test-domi.html` ("domi buddy" in `tools/run_tests.py`).
+
 ## 3.1.3: app feel, part 2
 
 More of what a store app does and a web page does not. Nothing in driving, GPS, voice or data:

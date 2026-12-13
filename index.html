@@ -66,6 +66,7 @@ html[data-theme="light"] #launch{background:#f4f3ef;color:#14201a}
 <link rel="stylesheet" href="css/ride.css">
 <link rel="stylesheet" href="css/missions.css">
 <link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/domi-buddy.css">
 </head>
 <body>
 <div id="launch" aria-hidden="true"><img src="icons/icon-180.png" alt="" width="104" height="104"><b>I-5 Buddy</b><i></i><small>DOMINARES</small></div>
@@ -338,6 +339,9 @@ window.__i5Ready=hide;setTimeout(hide,1500);addEventListener("error",hide)})();<
 
 <script>if(window.__i5Moved){var b=document.getElementById("movedBar");document.getElementById("movedLink").href=window.__i5Moved;b.hidden=false}</script>
 <script src="data/i5.js"></script>
+<!-- Domi Buddy: the round D button that opens Domi, the Dominares AI (the shared kit; js/domi.js says when it shows).
+     Nothing is asked of domi.dominares.org until the button is tapped. -->
+<script src="js/domi-buddy.js" data-app="i5" data-lift="1" defer></script>
 <script type="module" src="js/main.js"></script>
 <noscript>I-5 Buddy needs JavaScript turned on.</noscript>
 </body>

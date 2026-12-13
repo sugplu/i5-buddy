@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.__BUDDY_SILENT__ = true; // silent tests: the app under test is never heard (js/voice.js)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domi Buddy test</title>
+<!--
+  Test bench for Domi Buddy (3.1.11): the round D button that opens Domi, the Dominares AI.
+    files    index.html loads css/domi-buddy.css and js/domi-buddy.js (data-app="i5", above the tab bar), with no test
+             address in it; sw.js SHELL saves the kit and js/domi.js; no Content-Security-Policy stands in the frame's way
+    kit      the real kit on this page: the button is there, nothing of Domi's is asked for or framed before a tap,
+             hide() and show() take the button away and bring it back
+    when     js/domi.js inside the app, with a stand-in for the kit (the kit does nothing inside a frame): the button is
+             away during a demo drive and a GPS drive and back after the trip ends; away for a sheet, the caption, a
+             toast, Where to?, the Map tab and a game; the page gets its extra room only while the button shows; the
+             iPhone app never shows it
+  The panel is never opened here (it would ask domi.dominares.org; the run is hermetic).
+  Loads the app in a phone-sized iframe. Results go to the console as "[test-domi] PASS/FAIL ..." and end with
+  "ALL PASS (n)" or "FAILED n". Query: &log shows the log.
+-->
+<style>
+  html,body{margin:0;background:#3a3f3c;font:12px/1.35 ui-monospace,Menlo,monospace;color:#dfe8e2}
+  #f{display:block;border:0;background:#000}
+  #out{position:fixed;left:0;right:0;bottom:0;max-height:45%;overflow:auto;margin:0;padding:4px 8px;background:rgba(0,0,0,.85);white-space:pre-wrap;display:none;z-index:9}
+  body.log #out{display:block}
+</style>
+</head>
+<body>
+<pre id="out"></pre>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const W = 390, H = 844;
+const out = document.getElementById("out");
+if (q.has("log")) document.body.classList.add("log");
+let fails = 0, passes = 0;
+const log = s => { console.log("[test-domi] " + s); out.textContent += s + "\n"; };
+const check = (name, ok, info = "") => { ok ? passes++ : fails++; log(`${ok ? "PASS" : "FAIL"} ${name}${info ? " (" + info + ")" : ""}`); };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const done = () => { log(fails ? `FAILED ${fails} (passed ${passes})` : `ALL PASS (${passes})`); document.title = fails ? `FAILED ${fails}` : `ALL PASS (${passes})`; };
+
+boot();
+
+function boot() {
+  const f = document.createElement("iframe");
+  f.id = "f"; f.title = "I-5 Buddy"; f.src = "../index.html?silent=1";
+  f.style.width = W + "px"; f.style.height = H + "px";
+  // a fresh profile: the first-run invitation must be able to show
+  document.body.prepend(f);
+  let started = false;
+  const start = () => { if (started) return; started = true; run(f).catch(e => { check("scene ran", false, e && (e.stack || e.message)); done(); }); };
+  f.addEventListener("load", async () => {
+    if (started) return;
+    const w = f.contentWindow, sw = w.navigator.serviceWorker;
+    if (sw && !sw.controller) {
+      let changed = false;
+      sw.addEventListener("controllerchange", () => { changed = true; });
+      const t0 = performance.now();
+      for (let i = 0; !changed && !started && i < 4e6 && (i < 4e5 || performance.now() - t0 < 6000); i++) await yieldTask();
+      await new Promise(r => setTimeout(r, 0));
+    }
+    if (w.I5BUDDY) start();
+  });
+}
+const chan = new MessageChannel(), yields = [];
+chan.port1.onmessage = () => { const r = yields.shift(); r && r(); };
+function yieldTask() { return new Promise(r => { yields.push(r); chan.port2.postMessage(0); }); }
+
+
+async function run(f) {
+  const w = f.contentWindow, doc = f.contentDocument;
+  w.addEventListener("error", e => check("no uncaught error in the app", false, e.message));
+  const api = w.I5BUDDY && w.I5BUDDY.api;
+  if (!api) throw new Error("I5BUDDY.api missing");
+  try { api.voice.say = () => Promise.resolve(false); api.voice.unlock = () => {}; } catch {}
+  const $ = id => doc.getElementById(id);
+  const text = async u => (await fetch(u, { cache: "no-store" })).text();
+  const frames = () => sleep(60); // js/domi.js answers a moment after the page changes
+
+  /* ---- files ---- */
+  const html = await text("../index.html"), sw = await text("../sw.js"), mainJs = await text("../js/main.js");
+  const tag = /<script\b[^>]*\bsrc="js\/domi-buddy\.js"[^>]*>/.exec(html);
+  check("index.html loads the kit's style sheet", html.includes('<link rel="stylesheet" href="css/domi-buddy.css">'));
+  check("index.html loads the kit for app i5, deferred, above the tab bar", !!tag && /\bdata-app="i5"/.test(tag[0]) && /\bdefer\b/.test(tag[0]) && /\bdata-lift="1"/.test(tag[0]), tag && tag[0]);
+  check("the kit's tag comes before js/main.js (js/domi.js finds it ready)", !!tag && html.indexOf(tag[0]) < html.indexOf('src="js/main.js"'));
+  check("no test address is shipped (data-domi, localhost)", !/data-domi/.test(html) && !/localhost|127\.0\.0\.1/.test(tag ? tag[0] : "x localhost"));
+  const csp = /<meta[^>]+http-equiv="Content-Security-Policy"[^>]*>/i.exec(html);
+  check("no Content-Security-Policy stands in the way of Domi's frame", !csp || /frame-src[^;"]*https:\/\/domi\.dominares\.org/.test(csp[0]), csp ? csp[0] : "the page sends none");
+  const shell = JSON.parse("[" + /const SHELL = \[([\s\S]*?)\];/.exec(sw)[1].replace(/\/\/.*$/gm, "").replace(/,\s*$/, "") + "]");
+  check("sw.js SHELL saves the kit and js/domi.js", ["js/domi.js", "js/domi-buddy.js", "css/domi-buddy.css"].every(u => shell.includes(u)));
+  check("js/main.js loads the domi module", /for \(const name of \[[^\]]*"domi"\]/.test(mainJs));
+  const kitJs = await text("../js/domi-buddy.js"), kitCss = await text("../css/domi-buddy.css");
+  check("the kit asks only Domi's own address", kitJs.includes('"https://domi.dominares.org"') && !/https?:\/\/(?!domi\.dominares\.org|www\.w3\.org|\(localhost)[a-z0-9.-]+/i.test(kitJs.replace(/^\s*\/\/.*$/gm, "")));
+  check("every rule of the kit's style sheet is its own (.domi-buddy)", kitCss.replace(/\/\*[\s\S]*?\*\//g, "").split("}").map(r => r.split("{")[0].trim()).filter(s => s && !s.startsWith("@") && !/^(from|to)$/.test(s)).every(s => s.split(",").every(p => p.trim().startsWith(".domi-buddy"))));
+
+  /* ---- the real kit, on this page (the top page) ---- */
+  const asked = () => performance.getEntriesByType("resource").filter(e => /domi\.dominares\.org/.test(e.name)).length;
+  await new Promise((ok, no) => {
+    const link = document.createElement("link"); link.rel = "stylesheet"; link.href = "../css/domi-buddy.css"; document.head.append(link);
+    const s = document.createElement("script"); s.src = "../js/domi-buddy.js"; s.setAttribute("data-app", "i5"); s.setAttribute("data-lift", "1");
+    s.onload = ok; s.onerror = () => no(new Error("js/domi-buddy.js did not load")); document.head.append(s);
+  });
+  await sleep(50);
+  const kit = window.DomiBuddy, root = document.querySelector(".domi-buddy"), btn = document.querySelector(".domi-buddy-btn");
+  check("the kit gives open, close, toggle, hide and show", !!kit && ["open", "close", "toggle", "hide", "show"].every(k => typeof kit[k] === "function"));
+  check("the button is on the page, named for a screen reader", !!btn && btn.getAttribute("aria-label") === "Ask Domi, the Dominares AI" && getComputedStyle(btn).position === "fixed");
+  check("the button sits above the tab bar (80 px up)", !!root && root.classList.contains("domi-buddy-lift1") && getComputedStyle(btn).bottom === "80px", btn && getComputedStyle(btn).bottom);
+  check("before a tap: no frame and nothing asked of Domi", !document.querySelector(".domi-buddy iframe") && asked() === 0 && kit.isOpen === false);
+  kit.hide();
+  check("hide() takes the button off the screen", getComputedStyle(root).display === "none");
+  kit.show();
+  check("show() brings it back", getComputedStyle(root).display !== "none" && getComputedStyle(btn).display !== "none");
+  kit.hide(); // out of this bench's way
+  check("inside a frame the kit does nothing (the app under test has no button)", !w.DomiBuddy && !doc.querySelector(".domi-buddy"));
+
+  /* ---- when the button may show: js/domi.js with a stand-in for the kit ---- */
+  const mod = await w.eval(`import(${JSON.stringify(new URL("../js/domi.js", location.href).href)})`); // the app's own copy of the module
+  const fake = { shown: true, hides: 0, shows: 0, hide() { this.shown = false; this.hides++; }, show() { this.shown = true; this.shows++; }, open() {}, close() {}, toggle() {} };
+  const room = () => doc.body.classList.contains("domi-room");
+  const pad = () => parseFloat(w.getComputedStyle(doc.querySelector("main")).paddingBottom);
+  const state = () => `shown ${fake.shown}, room ${room()}`;
+  const away = async name => { await frames(); check(`away: ${name}`, fake.shown === false && !room(), state()); };
+  const here = async name => { await frames(); check(`back: ${name}`, fake.shown === true && room(), state()); };
+
+  // the iPhone app first (a copy of the api that says it is the app): hidden for good, nothing watched
+  w.DomiBuddy = fake;
+  mod.init({ ...api, native: { ...api.native, NATIVE: true } });
+  await frames();
+  check("the iPhone app never shows the button", fake.shown === false && fake.shows === 0 && !room(), state());
+  api.ui.go("ahead"); await frames(); api.ui.go("drive"); await frames();
+  check("...and nothing brings it back there", fake.shown === false && fake.shows === 0);
+
+  // the web app
+  fake.shown = false;
+  mod.init(api);
+  await here("the app at rest on Drive");
+  const base = pad();
+  check("the page has 64 px more room at the bottom while the button shows", base === 152, base + " px");
+
+  api.startDemo();
+  await away("a demo drive is running");
+  check("the page gives the room back", pad() === 88, pad() + " px");
+  api.ui.go("ahead"); await away("another tab during the drive"); api.ui.go("drive");
+  api.ui.openSheet($("settings")); await frames(); api.ui.closeSheet();
+  await away("still away after a sheet closes during the drive");
+  api.stopAll(false);
+  doc.getElementById("toast").hidden = true; // any goodbye toast
+  $("caption").hidden = true; doc.body.classList.remove("captioned");
+  for (const id of ["settings", "moreSheet", "feedbackSheet", "shareSheet", "rideSheet", "missionSheet"]) $(id).hidden = true;
+  $("sheetBack").hidden = true;
+  await here("the demo drive ended");
+
+  api.setMode("gps");
+  await away("a GPS drive is running");
+  api.setMode("off");
+  await here("the GPS drive ended");
+
+  api.ui.openSheet($("settings")); await away("Settings is open");
+  api.ui.closeSheet(); await here("Settings closed");
+
+  $("caption").hidden = false; doc.body.classList.add("captioned"); await away("the caption with Repeat and Stop is up");
+  $("caption").hidden = true; doc.body.classList.remove("captioned"); await here("the caption left");
+
+  $("toast").textContent = "test"; $("toast").hidden = false; await away("a toast is up");
+  $("toast").hidden = true; await here("the toast left");
+
+  doc.body.classList.add("nav-open"); await away("Where to? is open");
+  doc.body.classList.remove("nav-open"); await here("Where to? closed");
+
+  api.ui.go("map"); await away("the Map tab");
+  api.ui.go("passport"); await here("the Passport tab");
+  api.ui.go("ahead"); await here("the Ahead tab");
+  api.ui.go("play"); await sleep(300); await here("the Play tab's list of games");
+  const game = doc.querySelector("#view-play [data-g]");
+  if (game) {
+    game.click(); await sleep(300); await away("a game is open");
+    const backBtn = [...doc.querySelectorAll("#view-play .pl-back")].find(b => b.offsetParent);
+    backBtn && backBtn.click(); await sleep(300); await here("back at the list of games");
+  } else check("the Play tab has games to open", false);
+  api.ui.go("drive"); await here("Drive again");
+  check("the stand-in was only ever asked to hide or show", fake.hides > 0 && fake.shows > 0);
+  done();
+}
+</script>
+</body>
+</html>

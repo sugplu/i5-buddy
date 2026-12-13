@@ -4,7 +4,7 @@
 // this version's cache, like data/ask.js.
 // Live data (weather.gov, Caltrans road data and camera images) is never cached here; the live module keeps its own
 // last-good copy.
-const VERSION = "i5b-v3.1.10"; // 30 fact fixes in the stories (2026-12-10 fact-check).
+const VERSION = "i5b-v3.1.11"; // Domi Buddy: the round D button that opens Domi (hidden while driving).
 const SHELL = [
   "./", "index.html", "privacy.html", "app.css", "manifest.webmanifest", "data/i5.js",
   "js/main.js", "js/store.js", "js/i18n.js", "i18n/en.json", "i18n/es.json", "js/data.js", "js/geo.js", "js/voice.js", "js/narrator.js", "js/native.js",
@@ -12,6 +12,7 @@ const SHELL = [
   "js/games/kit.js", "js/games/lines.js", "js/games/party.js", "js/games/speed.js", "js/games/plates.js", "js/games/higher.js",
   "js/games/where.js", "js/games/wyr.js", "js/games/hunt.js", "js/games/alpha.js", "js/games/cows.js",
   "js/roadahead.js", "js/feedback.js", "js/share.js", "js/ride.js", "js/map3d.js", "js/missions.js", "js/nav.js", "js/review.js",
+  "js/domi.js", "js/domi-buddy.js", "css/domi-buddy.css",
   "css/live.css", "css/map.css", "css/play.css", "css/trip.css", "css/listen.css",
   "css/roadahead.css", "css/feedback.css", "css/share.css", "css/ride.css", "css/map3d.css", "css/missions.css", "css/nav.css",
   "fonts/overpass.woff2", "fonts/overpass-mono.woff2",
