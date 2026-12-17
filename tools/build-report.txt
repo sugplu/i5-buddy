@@ -1,3 +1,4 @@
+could not copy /Volumes/sugsair/dominares/road-buddies/i5-missions/missions.json: [Errno 57] Socket is not connected: '/Volumes/sugsair/dominares/road-buddies/i5-missions/missions.json'
 mission turn-off merged into the existing place 'Mission San Juan Capistrano' (ca2.json)
 mission turn-off merged into the existing place 'Mission San Fernando' (ca3.json)
 mission turn-off merged into the existing place 'Mission San Luis Rey' (ca1.json)
