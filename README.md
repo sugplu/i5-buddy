@@ -250,8 +250,9 @@ reviewed mission narration when merging a turn-off into an existing landmark, an
 Existing landmark IDs stay stable for saved stamps, photos and share links. The road still has 377 landmarks,
 21 missions, 68 zones and 101 trivia questions.
 
-Run `python3 tools/test_mission_build.py` for the build regression checks (no network, browser or audio needed),
-`python3 tools/lint_content.py` for content lint, and `python3 tools/run_tests.py` for the silent browser suite.
+Run `python3 tools/test_mission_build.py` for the build regression checks and `python3 tools/test_rest_status.py` for the
+rest-area closure reader (no network, browser or audio needed), `python3 tools/lint_content.py` for content lint, and
+`python3 tools/run_tests.py` for the silent browser suite.
 
 ## Automatic landmark stories (3.0.5)
 

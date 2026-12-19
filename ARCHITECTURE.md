@@ -102,7 +102,7 @@ the Mexico border at San Ysidro to the Oregon line, 797 miles. The data says so 
 | `DESTS` | `[{name, m}]` cities and borders for "Where to?" (California cities, "Mexico border" at 0, "Oregon border" at 797) |
 | `EXITS` | `[m, st, ref, "signed destinations"]` |
 | `SERVICES` | `{m, st, ref, fuel[], fuelN, ev[], evN, food[], foodN, sleep[], sleepN}` per exit (brand names) |
-| `REST` | `{m, name, side, kind: "rest_area" or "services", toilets, status?, src?, checked?, until?}` (`status`: closed, partial or truck_only, from Caltrans QuickMap via tools/rest_status.py; read it with `restStatus(r)`, which drops it after `until` and `REST_STATUS_DAYS` (7) after `checked`, the day Caltrans was read, and never trusts one without `checked`; build.py leaves out rest stops with no real name: "Water", "Rest area", "Services") |
+| `REST` | `{m, name, side, kind: "rest_area" or "services", toilets, status?, src?, checked?, until?}` (`status`: closed, partial or truck_only, from Caltrans QuickMap via tools/rest_status.py, which also reads Caltrans' lane-closure list for a rest area QuickMap's file has no row for; read it with `restStatus(r)`, which drops it after `until` and `REST_STATUS_DAYS` (7) after `checked`, the day Caltrans was read, and never trusts one without `checked`; build.py leaves out rest stops with no real name: "Water", "Rest area", "Services") |
 | `CAMS` | `{m, name, near, img (live JPEG URL), by: "Caltrans", d?: Caltrans district}` (`by: "WSDOT"` only when Washington is covered; Oregon has none) |
 | `DISTRICTS` | Caltrans districts on I-5 `[{d: "02", from, to}]` (corridor miles) |
 | `ELEV` | feet at each whole corridor mile (index = mile) |

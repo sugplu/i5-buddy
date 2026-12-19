@@ -8,7 +8,8 @@ Inputs
                              photo's alt text (2026-11-20 photo check), null = no photo (a wrong photo is worse than none)
   tools/postcards.json       postcard lines per place id (places[].pc, at most 60 characters) and the share headline
                              templates (data key POSTCARDS), optional (claude-power/jobs/i5_postcards.py)
-  tools/rest-status.json     rest-area closures from Caltrans QuickMap (REST[].status, .src, .until), optional, written by
+  tools/rest-status.json     rest-area closures from Caltrans QuickMap, and from Caltrans' lane-closure list for a rest area
+                             QuickMap's file has no row for (REST[].status, .src, .until), optional, written by
                              tools/rest_status.py; an entry checked more than REST_STATUS_DAYS ago, or past its reopening
                              date, is ignored
   content/v2/*.json          researched places, zones, trivia (one file per stretch + *-gaps.json)

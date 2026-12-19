@@ -4,7 +4,7 @@
 // this version's cache, like data/ask.js.
 // Live data (weather.gov, Caltrans road data and camera images) is never cached here; the live module keeps its own
 // last-good copy.
-const VERSION = "i5b-v3.1.13"; // Rest-area closures re-read from Caltrans (2026-12-17).
+const VERSION = "i5b-v3.1.14"; // Tejon Pass Rest Area - Southbound closed, read from Caltrans' lane-closure list (2026-12-18).
 const SHELL = [
   "./", "index.html", "privacy.html", "app.css", "manifest.webmanifest", "data/i5.js",
   "js/main.js", "js/store.js", "js/i18n.js", "i18n/en.json", "i18n/es.json", "js/data.js", "js/geo.js", "js/voice.js", "js/narrator.js", "js/native.js",
