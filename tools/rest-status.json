@@ -101,7 +101,7 @@
   785.79
  ],
  "_note": "Rest-area status overrides read by tools/build.py (REST[].status, .src, .until). Written by tools/rest_status.py from Caltrans QuickMap's rest area file and, for a rest area that file has no row for, Caltrans' lane-closure list; only rest areas that are not open are listed. build.py ignores an entry older than REST_STATUS_DAYS or past its reopening date: run tools/rest_status.py right before a release.",
- "checked": "2026-12-18",
+ "checked": "2026-12-22",
  "source": "https://quickmap.dot.ca.gov/data/srra.kml",
  "i5_rest_areas_in_feed": 28,
  "overrides": [
@@ -113,7 +113,7 @@
    "since": "",
    "until": "",
    "src": "https://quickmap.dot.ca.gov/data/srra.kml",
-   "checked": "2026-12-18",
+   "checked": "2026-12-22",
    "note": "Caltrans QuickMap: TEJON PASS REST AREA - Northbound: Closed due to Rest Area Maintenance No estimate for when facility will re-open."
   },
   {
@@ -124,7 +124,7 @@
    "since": "",
    "until": "",
    "src": "https://cwwp2.dot.ca.gov/data/d7/lcs/lcsStatusD07.json",
-   "checked": "2026-12-18",
+   "checked": "2026-12-22",
    "note": "Caltrans lane closures (district 7): Tejon Pass Rest Area - Southbound: Closed due to Rest Area Maintenance. No estimate for when facility will re-open."
   },
   {
@@ -135,7 +135,7 @@
    "since": "",
    "until": "",
    "src": "https://quickmap.dot.ca.gov/data/srra.kml",
-   "checked": "2026-12-18",
+   "checked": "2026-12-22",
    "note": "Caltrans QuickMap: O'BRIEN REST AREA - Northbound: Closed due to Rest Area Closure No estimate for when facility will re-open."
   },
   {
@@ -146,7 +146,7 @@
    "since": "",
    "until": "",
    "src": "https://quickmap.dot.ca.gov/data/srra.kml",
-   "checked": "2026-12-18",
+   "checked": "2026-12-22",
    "note": "Caltrans QuickMap: WEED AIRPORT REST AREA - Southbound: Closed due to Rest Area Closure No estimate for when facility will re-open."
   }
  ]
