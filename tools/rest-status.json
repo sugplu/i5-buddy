@@ -9,6 +9,14 @@
    -117.44357
   ],
   [
+   34.82577,
+   -118.87023
+  ],
+  [
+   34.82815,
+   -118.87237
+  ],
+  [
    35.41774,
    -119.42384
   ],
@@ -100,8 +108,8 @@
  "both_directions_miles": [
   785.79
  ],
- "_note": "Rest-area status overrides read by tools/build.py (REST[].status, .src, .until). Written by tools/rest_status.py from Caltrans QuickMap's rest area file and, for a rest area that file has no row for, Caltrans' lane-closure list; only rest areas that are not open are listed. build.py ignores an entry older than REST_STATUS_DAYS or past its reopening date: run tools/rest_status.py right before a release.",
- "checked": "2026-12-24",
+ "_note": "Rest-area status overrides read by tools/build.py (REST[].status, .src, .until). Written by tools/rest_status.py from Caltrans QuickMap's rest area file and, for a rest area that file has no row for or whose exit ramp is closed, Caltrans' lane-closure list; only rest areas that are not open are listed. build.py ignores an entry older than REST_STATUS_DAYS or past its reopening date: run tools/rest_status.py right before a release.",
+ "checked": "2026-12-28",
  "source": "https://quickmap.dot.ca.gov/data/srra.kml",
  "i5_rest_areas_in_feed": 28,
  "overrides": [
@@ -111,10 +119,10 @@
    "name": "Tejon Pass Rest Area - Northbound",
    "status": "closed",
    "since": "",
-   "until": "",
-   "src": "https://quickmap.dot.ca.gov/data/srra.kml",
-   "checked": "2026-12-24",
-   "note": "Caltrans QuickMap: TEJON PASS REST AREA - Northbound: Closed due to Rest Area Maintenance No estimate for when facility will re-open."
+   "until": "2027-04-21",
+   "src": "https://cwwp2.dot.ca.gov/data/d6/lcs/lcsStatusD06.json",
+   "checked": "2026-12-28",
+   "note": "Caltrans lane closures (district 6): Tejon Pass Rest Area - Northbound: Exit ramp closed due to Miscellaneous Work. Expected to re-open 2027-04-21."
   },
   {
    "m": 206.19,
@@ -122,10 +130,21 @@
    "name": "Tejon Pass Rest Area - Southbound",
    "status": "closed",
    "since": "",
-   "until": "",
-   "src": "https://cwwp2.dot.ca.gov/data/d7/lcs/lcsStatusD07.json",
-   "checked": "2026-12-24",
-   "note": "Caltrans lane closures (district 7): Tejon Pass Rest Area - Southbound: Closed due to Rest Area Maintenance. No estimate for when facility will re-open."
+   "until": "2027-04-21",
+   "src": "https://cwwp2.dot.ca.gov/data/d6/lcs/lcsStatusD06.json",
+   "checked": "2026-12-28",
+   "note": "Caltrans lane closures (district 6): Tejon Pass Rest Area - Southbound: Exit ramp closed due to Miscellaneous Work. Expected to re-open 2027-04-21."
+  },
+  {
+   "m": 583.52,
+   "side": 1,
+   "name": "Maxwell Rest Area Northbound",
+   "status": "closed",
+   "since": "",
+   "until": "2027-11-08",
+   "src": "https://cwwp2.dot.ca.gov/data/d3/lcs/lcsStatusD03.json",
+   "checked": "2026-12-28",
+   "note": "Caltrans lane closures (district 3): Maxwell Rest Area (NB): Exit ramp closed due to Miscellaneous Work. Expected to re-open 2027-11-08."
   },
   {
    "m": 692.93,
@@ -135,7 +154,7 @@
    "since": "",
    "until": "",
    "src": "https://quickmap.dot.ca.gov/data/srra.kml",
-   "checked": "2026-12-24",
+   "checked": "2026-12-28",
    "note": "Caltrans QuickMap: O'BRIEN REST AREA - Northbound: Closed due to Rest Area Closure No estimate for when facility will re-open."
   },
   {
@@ -146,7 +165,7 @@
    "since": "",
    "until": "",
    "src": "https://quickmap.dot.ca.gov/data/srra.kml",
-   "checked": "2026-12-24",
+   "checked": "2026-12-28",
    "note": "Caltrans QuickMap: WEED AIRPORT REST AREA - Southbound: Closed due to Rest Area Closure No estimate for when facility will re-open."
   }
  ]
