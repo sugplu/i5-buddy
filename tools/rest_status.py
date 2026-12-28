@@ -14,9 +14,15 @@ has no row for is also looked up in Caltrans' lane-closure list (the CWWP lcsSta
 runs through; its "Rest Area" closures carry the reason and end date that QuickMap's file shows for the rest areas it
 lists as closed): a current Full closure of the facility "Rest Area" on I-5, on the same side and within half a mile,
 counts as closed. "Current" = between its start and end (an open-ended one ends 2999-12-31) and not ended (code 1098) or
-cancelled (code 1022). Ramp-only and lane closures are not read, and a rest area the QuickMap file does list is never
-second-guessed: its row, open or not, decides, as before. A lane-closure file that cannot be read stops the run and the
-previous file stays, the same as a broken QuickMap file.
+cancelled (code 1022). A lane-closure file that cannot be read stops the run and the previous file stays, the same as a
+broken QuickMap file.
+
+A rest area that file calls open can still be shut: on 2026-12-28 it had both Tejon Pass rest areas "Open" (closed for
+construction into 2027) and Maxwell Rest Area - Northbound too (closed 2026-12-14 for about a year), while the
+lane-closure list had the exit ramp to each of the three fully closed for months. Nobody can drive in then, so a current
+Full closure of a rest area's own exit ramp (facility "Off Ramp", "Rest Area" in the name of where it leads) that lasts a
+day or more counts as closed, whatever the QuickMap row says. Night work of a few hours, lane closures and entrance ramps
+are not read. In every other case a QuickMap row, open or not, decides.
   --kml FILE   read a saved copy of the QuickMap file instead of downloading it
 """
 import datetime, html, http.client, json, math, os, re, sys, time, urllib.request
@@ -75,18 +81,21 @@ def read_lcs(district):
     raise SystemExit(f"Caltrans lane-closure file for district {district} could not be read ({err}); retaining the previous file.")
 
 
-def lane_closures(feed, now):
+def lane_closures(feed, now, ramps=False):
     """The current full closures of a rest area on I-5 in one parsed lane-closure file: facility "Rest Area", type Full,
     route I-5, `now` (Unix seconds) between its start and end, and neither ended (code 1098) nor cancelled (code 1022).
-    A record missing a field it needs is skipped. Each: side (1 north, -1 south, 0 unknown), lat, lon, name, work, until
-    (its last day as YYYY-MM-DD, or "" when Caltrans gives no end)."""
+    ramps=True: those of a rest area's exit ramp instead (facility "Off Ramp", leading to a "Rest Area") that last a day
+    or more. A record missing a field it needs is skipped. Each: side (1 north, -1 south, 0 unknown), lat, lon, name,
+    work, until (its last day as YYYY-MM-DD, or "" when Caltrans gives no end)."""
     out = []
     for rec in feed.get("data") or []:
         try:
             l = rec["lcs"]
             c, loc = l["closure"], l["location"]
             b, e, t = loc["begin"], loc.get("end") or {}, c["closureTimestamp"]
-            if c["facility"] != "Rest Area" or c["typeOfClosure"] != "Full" or b["beginRoute"] != "I-5":
+            if c["facility"] != ("Off Ramp" if ramps else "Rest Area") or c["typeOfClosure"] != "Full" or b["beginRoute"] != "I-5":
+                continue
+            if ramps and ("rest area" not in str(e.get("endLocationName")).lower() or int(t["closureEndEpoch"]) - int(t["closureStartEpoch"]) < 86400):
                 continue
             if any(str((c.get(k) or {}).get(f)).lower() == "true" for k, f in (("code1098", "isCode1098"), ("code1022", "isCode1022"))):
                 continue
@@ -102,13 +111,14 @@ def lane_closures(feed, now):
     return out
 
 
-def lcs_overrides(rest, feeds, covered, now, today):
+def lcs_overrides(rest, feeds, covered, now, today, ramps=False):
     """Overrides for the rest areas the QuickMap file has no row for (not in `covered`: keys of REST rows it matched, open
     or not) that a current lane-closure record closes. feeds = [(district, parsed file)]. A rest area with several records
-    gets the latest end date, or none when any of them has no end."""
+    gets the latest end date, or none when any of them has no end. ramps=True: the ones whose exit ramp is closed;
+    `covered` is then the keys already listed as not open, because a closed ramp outweighs an "Open" row."""
     hits = {}
     for district, feed in feeds:
-        for lc in lane_closures(feed, now):
+        for lc in lane_closures(feed, now, ramps):
             for r in near_rest(rest, lc["lat"], lc["lon"], lc["side"]):
                 key = (r["name"], r["side"], r["m"])
                 if key not in covered:
@@ -117,7 +127,7 @@ def lcs_overrides(rest, feeds, covered, now, today):
     for key in sorted(hits):
         r, district, lcs = hits[key]
         until = "" if "" in [x["until"] for x in lcs] else max(x["until"] for x in lcs)
-        why = f"Closed due to {lcs[0]['work']}. " + (f"Expected to re-open {until}." if until else "No estimate for when facility will re-open.")
+        why = f"{'Exit ramp closed' if ramps else 'Closed'} due to {lcs[0]['work']}. " + (f"Expected to re-open {until}." if until else "No estimate for when facility will re-open.")
         over.append({"m": r["m"], "side": r["side"], "name": r["name"], "status": "closed", "since": "", "until": until, "src": LCS.format(d=district),
                      "checked": today, "note": f"Caltrans lane closures (district {district}): {lcs[0]['name']}: {why}"[:200]})
     return over
@@ -154,9 +164,12 @@ def main():
     if not pets or not cal:
         raise SystemExit("Missing I-5 pet amenities or facilities in the Caltrans feed; retaining the previous file.")
     # a rest area the QuickMap file has no row for (Tejon Pass Rest Area - Southbound, 2026-12-18) is not thereby open
-    over += lcs_overrides(rest, [(d, read_lcs(d)) for d in LCS_DISTRICTS], covered, time.time(), today)
+    feeds, now = [(d, read_lcs(d)) for d in LCS_DISTRICTS], time.time()
+    over += lcs_overrides(rest, feeds, covered, now, today)
+    # nor is one that the file calls open while the exit ramp to it is closed for months (Tejon Pass, Maxwell, 2026-12-28)
+    over += lcs_overrides(rest, feeds, {(o["name"], o["side"], o["m"]) for o in over}, now, today, ramps=True)
     out = {"pet_area_points": sorted(pets), "both_directions_miles": sorted(both), "_note": "Rest-area status overrides read by tools/build.py (REST[].status, .src, .until). Written by tools/rest_status.py "
-                    "from Caltrans QuickMap's rest area file and, for a rest area that file has no row for, Caltrans' lane-closure list; only rest areas that are not open are listed. build.py ignores an "
+                    "from Caltrans QuickMap's rest area file and, for a rest area that file has no row for or whose exit ramp is closed, Caltrans' lane-closure list; only rest areas that are not open are listed. build.py ignores an "
                     "entry older than REST_STATUS_DAYS or past its reopening date: run tools/rest_status.py right before a release.",
            "checked": today, "source": URL, "i5_rest_areas_in_feed": len(cal),
            "overrides": sorted(over, key=lambda o: (o["m"], o["side"]))}

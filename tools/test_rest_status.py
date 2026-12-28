@@ -66,6 +66,26 @@ class LaneClosureTest(unittest.TestCase):
                 self.assertEqual(rs.lane_closures(feed(rec), NOW), [])
         self.assertEqual(len(rs.lane_closures(feed(record()), NOW)), 1)
 
+    def test_a_closed_exit_ramp_closes_a_rest_area_that_quickmap_calls_open(self):
+        # 2026-12-28: QuickMap had both Tejon Pass rest areas "Open", district 6 both exit ramps fully closed to 2027-04-21
+        ramp = dict(facility="Off Ramp", work="Miscellaneous Work", start=1778482860, end=1808377140, end_date="2027-04-21", indefinite="false")
+        feeds = [(6, feed(record("North", 34.825437, -118.873354, "Tejon Pass Rest Area - Northbound", **ramp), record("South", 34.829233, -118.871022, **ramp)))]
+        over = rs.lcs_overrides(REST, feeds, set(), NOW, "2026-12-28", ramps=True)
+        self.assertEqual([(o["name"], o["side"], o["status"], o["until"]) for o in over], [(NB["name"], 1, "closed", "2027-04-21"), (SB["name"], -1, "closed", "2027-04-21")])
+        self.assertIn("Exit ramp closed due to Miscellaneous Work", over[0]["note"])
+        self.assertEqual(over[0]["src"], "https://cwwp2.dot.ca.gov/data/d6/lcs/lcsStatusD06.json")
+        # one that is listed as closed already is not listed twice
+        self.assertEqual([o["side"] for o in rs.lcs_overrides(REST, feeds, {key(NB)}, NOW, "2026-12-28", ramps=True)], [-1])
+
+    def test_only_a_long_full_closure_of_its_own_exit_ramp_counts(self):
+        ramp = dict(facility="Off Ramp", start=NOW - 3600, end=NOW + 30 * 86400, indefinite="false", end_date="2027-01-17")
+        self.assertEqual(len(rs.lane_closures(feed(record(**ramp)), NOW, ramps=True)), 1)
+        for what, change in {"night work": {"end": NOW + 6 * 3600}, "the entrance ramp": {"facility": "On Ramp"}, "one lane of it": {"closure": "Lane"}, "a town's exit": {"name": "Lebec Road"},
+                             "no name": {"name": None}, "another route": {"route": "SR-138"}, "not started yet": {"start": NOW + 60}, "already over": {"start": NOW - 9 * 86400, "end": NOW - 60},
+                             "ended (code 1098)": {"ended": "true"}, "cancelled (code 1022)": {"cancelled": "true"}, "the rest area itself": {"facility": "Rest Area"}}.items():
+            with self.subTest(what):
+                self.assertEqual(rs.lane_closures(feed(record(**{**ramp, **change})), NOW, ramps=True), [])
+
     def test_the_closure_must_be_on_the_same_side(self):
         over = rs.lcs_overrides(REST, [(7, feed(record("North")))], set(), NOW, "2026-12-18")
         self.assertEqual([o["side"] for o in over], [1])   # a northbound record closes the northbound rest area only
@@ -121,6 +141,25 @@ class RunTest(unittest.TestCase):
         self.assertEqual([(o["name"], o["status"], o["src"].split("/")[2]) for o in got["overrides"]],
                          [(NB["name"], "closed", "quickmap.dot.ca.gov"), (SB["name"], "closed", "cwwp2.dot.ca.gov")])
         self.assertTrue(all(o["checked"] == datetime.date.today().isoformat() for o in got["overrides"]))
+
+    def test_the_whole_run_believes_a_closed_exit_ramp_over_an_open_row(self):
+        with tempfile.TemporaryDirectory() as folder:
+            os.makedirs(os.path.join(folder, "data"))
+            with open(os.path.join(folder, "data", "i5.js"), "w", encoding="utf-8") as f:
+                f.write("window.I5DATA=" + json.dumps({"rest": REST}) + ";\n")
+            kml = os.path.join(folder, "srra.kml")
+            with open(kml, "w", encoding="utf-8") as f:
+                f.write("<kml>" + placemark("TEJON PASS REST AREA - Northbound", 34.8257, -118.87, "Open") + placemark("TEJON PASS REST AREA - Southbound", 34.8286, -118.8723, "Open")
+                        + placemark("ALISO CREEK REST AREA - Northbound", 33.269, -117.436, "Open", pet=True) + "</kml>")
+            out = os.path.join(folder, "rest-status.json")
+            lcs = {6: feed(record("South", 34.829233, -118.871022, facility="Off Ramp", end=1808377140, end_date="2027-04-21", indefinite="false")), 7: feed()}
+            with mock.patch.object(rs, "ROOT", folder), mock.patch.object(rs, "OUT", out), mock.patch.object(rs, "LCS_DISTRICTS", (6, 7)), \
+                    mock.patch.object(rs, "read_lcs", lambda d: lcs[d]), mock.patch.object(rs, "time", mock.Mock(time=lambda: NOW)), \
+                    mock.patch.object(sys, "argv", ["rest_status.py", "--kml", kml]), contextlib.redirect_stdout(io.StringIO()):
+                rs.main()
+            with open(out, encoding="utf-8") as f:
+                got = json.load(f)
+        self.assertEqual([(o["name"], o["status"], o["until"]) for o in got["overrides"]], [(SB["name"], "closed", "2027-04-21")])   # the northbound row stays open
 
 
 if __name__ == "__main__":

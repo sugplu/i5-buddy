@@ -211,6 +211,11 @@ async function run() {
     frame.style.width = "360px"; frame.style.height = "780px"; await sleep(300);
     doc.getElementById("openSettings").click(); await sleep(300);
     const sheet = doc.getElementById("settings");
+    // Headless Chrome's virtual clock draws no frames, and about every second time (Chrome 159, 2026-12-28) it leaves the
+    // open sheet without a box: 0 px wide, also a second later. At normal speed it had one 30 times out of 30. Opened once
+    // more it has its size here too; a sheet that really does not come up still fails below.
+    if (!sheet.clientWidth) { doc.getElementById("closeSettings").click(); await sleep(50); doc.getElementById("openSettings").click(); await sleep(300); }
+    ok(sheet.clientWidth > 0, `360 px Settings: the sheet is on screen (${sheet.clientWidth} px wide)`);
     ok(sheet.scrollWidth <= sheet.clientWidth,
       `360 px Settings, voice "${doc.getElementById("voice").selectedOptions[0]?.text}": no sideways scroll (${sheet.scrollWidth} px wide in ${sheet.clientWidth} px)`);
     // an online voice (its words go to Google or Microsoft) says so in the list; the device's own voices don't
