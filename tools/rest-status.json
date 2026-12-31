@@ -41,14 +41,6 @@
    -120.78263
   ],
   [
-   37.58157,
-   -121.323
-  ],
-  [
-   37.58367,
-   -121.32288
-  ],
-  [
    38.67171,
    -121.61163
   ],
@@ -63,10 +55,6 @@
   [
    39.24057,
    -122.18059
-  ],
-  [
-   39.24159,
-   -122.18351
   ],
   [
    39.5922,
@@ -109,7 +97,7 @@
   785.79
  ],
  "_note": "Rest-area status overrides read by tools/build.py (REST[].status, .src, .until). Written by tools/rest_status.py from Caltrans QuickMap's rest area file and, for a rest area that file has no row for or whose exit ramp is closed, Caltrans' lane-closure list; only rest areas that are not open are listed. build.py ignores an entry older than REST_STATUS_DAYS or past its reopening date: run tools/rest_status.py right before a release.",
- "checked": "2026-12-28",
+ "checked": "2026-12-31",
  "source": "https://quickmap.dot.ca.gov/data/srra.kml",
  "i5_rest_areas_in_feed": 28,
  "overrides": [
@@ -121,7 +109,7 @@
    "since": "",
    "until": "2027-04-21",
    "src": "https://cwwp2.dot.ca.gov/data/d6/lcs/lcsStatusD06.json",
-   "checked": "2026-12-28",
+   "checked": "2026-12-31",
    "note": "Caltrans lane closures (district 6): Tejon Pass Rest Area - Northbound: Exit ramp closed due to Miscellaneous Work. Expected to re-open 2027-04-21."
   },
   {
@@ -132,8 +120,30 @@
    "since": "",
    "until": "2027-04-21",
    "src": "https://cwwp2.dot.ca.gov/data/d6/lcs/lcsStatusD06.json",
-   "checked": "2026-12-28",
+   "checked": "2026-12-31",
    "note": "Caltrans lane closures (district 6): Tejon Pass Rest Area - Southbound: Exit ramp closed due to Miscellaneous Work. Expected to re-open 2027-04-21."
+  },
+  {
+   "m": 444.94,
+   "side": -1,
+   "name": "Westley Rest Area",
+   "status": "closed",
+   "since": "",
+   "until": "",
+   "src": "https://quickmap.dot.ca.gov/data/srra.kml",
+   "checked": "2026-12-31",
+   "note": "Caltrans QuickMap: WESTLEY REST AREA - Southbound: Closed due to Rest Area Closure No estimate for when facility will re-open."
+  },
+  {
+   "m": 445.04,
+   "side": 1,
+   "name": "Westley Rest Area",
+   "status": "closed",
+   "since": "",
+   "until": "",
+   "src": "https://quickmap.dot.ca.gov/data/srra.kml",
+   "checked": "2026-12-31",
+   "note": "Caltrans QuickMap: WESTLEY REST AREA - Northbound: Closed due to Rest Area Closure No estimate for when facility will re-open."
   },
   {
    "m": 583.52,
@@ -143,8 +153,19 @@
    "since": "",
    "until": "2027-11-08",
    "src": "https://cwwp2.dot.ca.gov/data/d3/lcs/lcsStatusD03.json",
-   "checked": "2026-12-28",
+   "checked": "2026-12-31",
    "note": "Caltrans lane closures (district 3): Maxwell Rest Area (NB): Exit ramp closed due to Miscellaneous Work. Expected to re-open 2027-11-08."
+  },
+  {
+   "m": 583.6,
+   "side": -1,
+   "name": "Maxwell Rest Area Southbound",
+   "status": "closed",
+   "since": "",
+   "until": "",
+   "src": "https://quickmap.dot.ca.gov/data/srra.kml",
+   "checked": "2026-12-31",
+   "note": "Caltrans QuickMap: MAXWELL REST AREA - Southbound: Closed due to Emergency Work No estimate for when facility will re-open."
   },
   {
    "m": 692.93,
@@ -154,7 +175,7 @@
    "since": "",
    "until": "",
    "src": "https://quickmap.dot.ca.gov/data/srra.kml",
-   "checked": "2026-12-28",
+   "checked": "2026-12-31",
    "note": "Caltrans QuickMap: O'BRIEN REST AREA - Northbound: Closed due to Rest Area Closure No estimate for when facility will re-open."
   },
   {
@@ -165,7 +186,7 @@
    "since": "",
    "until": "",
    "src": "https://quickmap.dot.ca.gov/data/srra.kml",
-   "checked": "2026-12-28",
+   "checked": "2026-12-31",
    "note": "Caltrans QuickMap: WEED AIRPORT REST AREA - Southbound: Closed due to Rest Area Closure No estimate for when facility will re-open."
   }
  ]
